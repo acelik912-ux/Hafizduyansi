@@ -227,7 +227,7 @@ class AyetEtiket extends StatelessWidget {
         width: w, height: h, alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
         decoration: BoxDecoration(
-          color: R.cream, borderRadius: BorderRadius.circular(radius), border: Border.all(color: border, width: 1.5),
+          color: R.cream, borderRadius: BorderRadius.circular(radius), border: Border.all(color: border, width: border == R.creamLine ? 1.5 : 5), // 5'li döngü renkli etiketler kalın
           boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 2))],
         ),
         child: img(path),

@@ -251,7 +251,7 @@ class _AyetPaneliState extends State<AyetPaneli> {
         child: Container(
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: creamC, borderRadius: BorderRadius.circular(R.r20), border: Border.all(color: creamLine, width: 1.5),
+            color: creamC, borderRadius: BorderRadius.circular(R.r20), border: Border.all(color: col, width: 5), // ayetin 5'li döngü rengi, kalın
             boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 18, offset: Offset(0, 6))],
           ),
           child: img(a.full.path, w: iw, h: ih),
