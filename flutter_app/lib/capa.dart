@@ -15,10 +15,11 @@ class Capa {
   bool sabit; // true: yerine sabitlendi (sürüklenmez); false: taşınabilir, yanında ✓ düğmesi görünür
   final String metin;
   final String? resim; // küçük resim (base64, JPEG)
+  double olcek; // boyut çarpanı (0,5–3; 1 = normal)
   late final Uint8List? bayt = resim == null ? null : _coz(resim!);
-  Capa(this.x, this.z, this.metin, {this.resim, this.sabit = true});
-  Capa yeni(String m, String? r) => Capa(x, z, m, resim: r, sabit: sabit);
-  Map<String, dynamic> toJson() => {'x': x, 'z': z, 't': metin, if (resim != null) 'r': resim, if (!sabit) 's': false};
+  Capa(this.x, this.z, this.metin, {this.resim, this.sabit = true, this.olcek = 1.0});
+  Capa yeni(String m, String? r, [double? o]) => Capa(x, z, m, resim: r, sabit: sabit, olcek: o ?? olcek);
+  Map<String, dynamic> toJson() => {'x': x, 'z': z, 't': metin, if (resim != null) 'r': resim, if (!sabit) 's': false, if (olcek != 1.0) 'o': olcek};
   static Uint8List? _coz(String s) {
     try {
       return base64Decode(s);
@@ -51,7 +52,7 @@ class CapaDeposu {
     if (l is! List) return [];
     return [
       for (final e in l)
-        if (e is Map) Capa((e['x'] as num).toDouble(), (e['z'] as num).toDouble(), '${e['t']}', resim: e['r'] is String ? e['r'] as String : null, sabit: e['s'] != false)
+        if (e is Map) Capa((e['x'] as num).toDouble(), (e['z'] as num).toDouble(), '${e['t']}', resim: e['r'] is String ? e['r'] as String : null, sabit: e['s'] != false, olcek: e['o'] is num ? (e['o'] as num).toDouble().clamp(0.5, 3.0) : 1.0)
     ];
   }
 
@@ -69,7 +70,8 @@ class CapaSonuc {
   final String? resim;
   final bool sil;
   final bool tasi; // "Taşı": çapanın sabitlemesini kaldırır
-  const CapaSonuc(this.metin, this.resim, {this.sil = false, this.tasi = false});
+  final double olcek;
+  const CapaSonuc(this.metin, this.resim, {this.sil = false, this.tasi = false, this.olcek = 1.0});
 }
 
 const _hizliEmoji = ['📌', '⭐', '❓', '💡', '❗', '👁️', '🔑', '📖', '🌿', '💧'];
@@ -79,6 +81,7 @@ const _hizliEmoji = ['📌', '⭐', '❓', '💡', '❗', '👁️', '🔑', '�
 Future<CapaSonuc?> capaSor(BuildContext context, {Capa? mevcut, bool tasinabilir = false}) {
   final ctl = TextEditingController(text: mevcut?.metin ?? '');
   String? resim = mevcut?.resim;
+  double olcek = mevcut?.olcek ?? 1.0;
   return showDialog<CapaSonuc>(
     context: context,
     builder: (c) => StatefulBuilder(builder: (c, setS) {
@@ -144,13 +147,27 @@ Future<CapaSonuc?> capaSor(BuildContext context, {Capa? mevcut, bool tasinabilir
                 icon: const Icon(Icons.add_photo_alternate_rounded, color: R.gold),
                 label: Text('Küçük resim ekle', style: ts(R.gold, 14, FontWeight.w600)),
               ),
+            const SizedBox(height: 6),
+            Text('Boyut: ${(olcek * 100).round()}%', style: ts(R.sub, 13, FontWeight.w600)),
+            Slider(
+              value: olcek,
+              min: 0.5,
+              max: 3.0,
+              divisions: 25,
+              activeColor: R.gold,
+              onChanged: (v) => setS(() => olcek = v),
+            ),
+            SizedBox(
+              height: 70,
+              child: Center(child: CapaDugme(metin: ctl.text.trim().isEmpty && onizleme == null ? '📌' : ctl.text.trim(), bayt: onizleme, onTap: () {}, olcek: olcek.clamp(0.5, 1.6))),
+            ),
           ]),
         ),
         actions: [
-          if (mevcut != null && tasinabilir && mevcut.sabit) TextButton(onPressed: () => Navigator.pop(c, CapaSonuc(ctl.text.trim(), resim, tasi: true)), child: Text('Taşı', style: ts(R.primary, 15, FontWeight.w600))),
+          if (mevcut != null && tasinabilir && mevcut.sabit) TextButton(onPressed: () => Navigator.pop(c, CapaSonuc(ctl.text.trim(), resim, tasi: true, olcek: olcek)), child: Text('Taşı', style: ts(R.primary, 15, FontWeight.w600))),
           if (mevcut != null) TextButton(onPressed: () => Navigator.pop(c, const CapaSonuc('', null, sil: true)), child: Text('Sil', style: ts(const Color(0xFFE57373), 15, FontWeight.w600))),
           TextButton(onPressed: () => Navigator.pop(c), child: Text('Vazgeç', style: ts(R.sub, 15, FontWeight.w500))),
-          TextButton(onPressed: () => Navigator.pop(c, CapaSonuc(ctl.text.trim(), resim)), child: Text('Tamam', style: ts(R.gold, 15, FontWeight.w700))),
+          TextButton(onPressed: () => Navigator.pop(c, CapaSonuc(ctl.text.trim(), resim, olcek: olcek)), child: Text('Tamam', style: ts(R.gold, 15, FontWeight.w700))),
         ],
       );
     }),
@@ -166,9 +183,12 @@ class CapaDugme extends StatelessWidget {
   final Uint8List? bayt;
   final VoidCallback onTap;
   final bool tasinabilir; // sabitlenmemiş: yeşil kenar
-  const CapaDugme({super.key, required this.metin, required this.onTap, this.bayt, this.tasinabilir = false});
+  final double olcek;
+  const CapaDugme({super.key, required this.metin, required this.onTap, this.bayt, this.tasinabilir = false, this.olcek = 1.0});
   @override
-  Widget build(BuildContext context) => Bas(
+  Widget build(BuildContext context) => Transform.scale(
+      scale: olcek,
+      child: Bas(
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minWidth: 36, minHeight: 36, maxWidth: 120),
@@ -186,7 +206,7 @@ class CapaDugme extends StatelessWidget {
               Flexible(child: Text(metin.isEmpty ? '📌' : metin, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, color: Color(0xFF3A2A10), fontWeight: FontWeight.w600))),
           ]),
         ),
-      );
+      ));
 }
 
 /// Dışarıdan çapa eklemek için (örn. mushaf sayfasının üstündeki 📌 düğmesi).
@@ -245,7 +265,7 @@ class _CapaKatmanState extends State<CapaKatman> {
   Future<void> _birak(double fx, double fz) async {
     final s = await capaSor(context);
     if (s == null || s.sil || !mounted) return;
-    setState(() => liste = [...liste, Capa(fx, fz, capaMetni(s), resim: s.resim, sabit: false)]);
+    setState(() => liste = [...liste, Capa(fx, fz, capaMetni(s), resim: s.resim, sabit: false, olcek: s.olcek)]);
     _kaydet();
   }
 
@@ -257,7 +277,7 @@ class _CapaKatmanState extends State<CapaKatman> {
       if (s.sil) {
         l.removeAt(i);
       } else {
-        l[i] = l[i].yeni(capaMetni(s), s.resim);
+        l[i] = l[i].yeni(capaMetni(s), s.resim, s.olcek);
         if (s.tasi) l[i].sabit = false;
       }
       liste = l;
@@ -293,14 +313,14 @@ class _CapaKatmanState extends State<CapaKatman> {
                   cp.z = (cp.z + g.delta.dy / ah).clamp(serbest ? lo : 0.02, serbest ? hi : 0.98);
                 }),
                 onPanEnd: liste[i].sabit ? null : (_) => _kaydet(),
-                child: Center(child: CapaDugme(metin: liste[i].metin, bayt: liste[i].bayt, tasinabilir: !liste[i].sabit, onTap: () => _duzenle(i))),
+                child: Center(child: CapaDugme(metin: liste[i].metin, bayt: liste[i].bayt, tasinabilir: !liste[i].sabit, olcek: liste[i].olcek, onTap: () => _duzenle(i))),
               ),
             ),
           // taşınabilir çapanın yanında ✓: basınca çapa o yerde sabitlenir
           for (var i = 0; i < liste.length; i++)
             if (!liste[i].sabit)
               Positioned(
-                left: (a.left + liste[i].x * aw + 62).clamp(0.0, math.max(0.0, w - 44)),
+                left: (a.left + liste[i].x * aw + 2 + 60 * liste[i].olcek).clamp(0.0, math.max(0.0, w - 44)),
                 top: (a.top + liste[i].z * ah - 22).clamp(0.0, math.max(0.0, h - 44)),
                 child: Bas(
                   onTap: () {
