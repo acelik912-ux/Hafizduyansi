@@ -74,7 +74,19 @@ class CapaSonuc {
   const CapaSonuc(this.metin, this.resim, {this.sil = false, this.tasi = false, this.olcek = 1.0});
 }
 
-const _hizliEmoji = ['📌', '⭐', '❓', '💡', '❗', '👁️', '🔑', '📖', '🌿', '💧'];
+/// Hatırlatma için emoji deposu: kategori adı → emojiler (klavyeden de istediğini yazabilirsin).
+const _emojiKategori = <String, List<String>>{
+  '📌': ['📌', '📍', '🧷', '🪡', '📎', '🖇️', '✂️', '🔖', '🏷️', '🪝', '⚓', '🧵', '🪢', '⛓️', '🔗', '📏', '🧲', '🪛', '🔨', '⚒️'],
+  '🔑': ['🔑', '🗝️', '🔒', '🔓', '🔐', '🚪', '🪟', '🛡️', '⚔️', '🏹', '🔱', '👑', '💎', '📜', '✉️', '📮', '🧿', '🪬', '🕯️', '🔔'],
+  '⭐': ['⭐', '🌟', '✨', '💫', '❓', '❗', '‼️', '❔', '💡', '🎯', '✅', '❌', '⚠️', '🚩', '🏁', '➡️', '⬆️', '⬇️', '⬅️', '🔁', '🔄', '♾️', '🔴', '🟠', '🟡', '🟢', '🔵', '🟣', '⚫', '⚪', '🟤', '🔺', '🔻', '🔶', '🔷', '⬛', '⬜', '🟥', '🟧', '🟨', '🟩', '🟦', '🟪'],
+  '🌿': ['🌿', '🍃', '🌱', '🌳', '🌴', '🌵', '🌾', '🌷', '🌹', '🌻', '🌼', '🍀', '🍎', '🍇', '🍋', '🍊', '🍉', '🍓', '🍒', '🥕', '🌰', '🍄', '🪵', '🪨', '⛰️', '🌋', '🏜️', '🏝️', '💧', '🌊', '🔥', '❄️', '☁️', '🌧️', '⚡', '🌈', '☀️', '🌙', '⭐', '🌍'],
+  '🐾': ['🐑', '🐪', '🐎', '🐄', '🐘', '🦅', '🕊️', '🐦', '🦉', '🐜', '🐝', '🕷️', '🐍', '🐟', '🐋', '🐢', '🦂', '🦋', '🐛', '🐌', '🐸', '🐺', '🦁', '🐅', '🐇', '🐓', '🦆', '🐕', '🐈', '🐒'],
+  '🏠': ['🏠', '🕌', '🕋', '🏰', '🏛️', '⛺', '🛖', '🏔️', '🌉', '⛲', '🛕', '🗼', '🏺', '⚱️', '🪔', '🛏️', '🪑', '🚰', '⛵', '🚢', '🛶', '🚀', '🛤️', '🛣️', '🚶', '🧭', '🗺️', '⏳', '⌛', '⏰'],
+  '📖': ['📖', '📚', '📕', '📗', '📘', '📙', '📓', '📝', '✏️', '🖊️', '🖋️', '📄', '📃', '📋', '📊', '📈', '🔍', '🔎', '🔬', '🔭', '👁️', '👂', '👄', '🖐️', '☝️', '👆', '👇', '👉', '👈', '🤲', '🙏', '🤝', '👣', '🧠', '❤️', '💔', '😊', '😢', '😮', '😴'],
+  '💰': ['💰', '🪙', '💵', '🧺', '🛍️', '🎁', '📦', '🧳', '⚖️', '🕰️', '⌚', '🧱', '🪞', '🔦', '🧪', '⚗️', '🧴', '🍞', '🥛', '🍯', '🥣', '🫒', '🥜', '🌶️', '🍽️', '🥄', '☕', '🧂', '🪣', '🧹'],
+  '🔢': ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟', '0️⃣', '➕', '➖', '✖️', '➗', '🔰', '🅰️', '🅱️', '🆗', '🆕', '🔝', '🔚', '🔛', '🔜', '🅾️', '🔤', '🔠', '🔡'],
+};
+
 
 /// Çapa kutusu: telefonun kendi klavyesiyle not/emoji, istersen galeriden küçük resim.
 /// Dönüş: null = vazgeç; [CapaSonuc.sil] = sil; aksi hâlde yeni içerik.
@@ -82,6 +94,7 @@ Future<CapaSonuc?> capaSor(BuildContext context, {Capa? mevcut, bool tasinabilir
   final ctl = TextEditingController(text: mevcut?.metin ?? '');
   String? resim = mevcut?.resim;
   double olcek = mevcut?.olcek ?? 1.0;
+  String kat = _emojiKategori.keys.first;
   return showDialog<CapaSonuc>(
     context: context,
     builder: (c) => StatefulBuilder(builder: (c, setS) {
@@ -121,20 +134,48 @@ Future<CapaSonuc?> capaSor(BuildContext context, {Capa? mevcut, bool tasinabilir
               ),
             ),
             const SizedBox(height: 8),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              for (final e in _hizliEmoji)
-                GestureDetector(
-                  onTap: () {
-                    ctl.text = ctl.text + e;
-                    ctl.selection = TextSelection.collapsed(offset: ctl.text.length);
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(color: R.cream, borderRadius: BorderRadius.circular(10)),
-                    child: Text(e, style: const TextStyle(fontSize: 20)),
+            SizedBox(
+              height: 38,
+              child: ListView(scrollDirection: Axis.horizontal, children: [
+                for (final k in _emojiKategori.keys)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: GestureDetector(
+                      onTap: () => setS(() => kat = k),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: k == kat ? R.gold.withAlpha(64) : R.cream,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: k == kat ? R.gold : Colors.transparent, width: 1.5),
+                        ),
+                        child: Text(k, style: const TextStyle(fontSize: 20)),
+                      ),
+                    ),
                   ),
-                ),
-            ]),
+              ]),
+            ),
+            const SizedBox(height: 6),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 150),
+              child: SingleChildScrollView(
+                child: Wrap(spacing: 6, runSpacing: 6, children: [
+                  for (final e in _emojiKategori[kat]!)
+                    GestureDetector(
+                      onTap: () {
+                        ctl.text = ctl.text + e;
+                        ctl.selection = TextSelection.collapsed(offset: ctl.text.length);
+                        setS(() {});
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(color: R.cream, borderRadius: BorderRadius.circular(10)),
+                        child: Text(e, style: const TextStyle(fontSize: 22)),
+                      ),
+                    ),
+                ]),
+              ),
+            ),
             const SizedBox(height: 10),
             if (onizleme != null)
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
