@@ -442,7 +442,7 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
 
   Offset _ciftYer = Offset.zero;
 
-  // [yuru] false (tek dokunuş): yalnızca karşıdaki ağacın sayfası açılır; yürüme/dönme çift dokunuşla olur
+  // [yuru] false (tek dokunuş): karşıdaki ağacın sayfası açılır, göğe dokunma döndürür; yerde yürüme çift dokunuşla olur
   void _dokun(Offset e, {bool yuru = true}) {
     // ağaca dokunmak yalnızca karşısındayken (odaklıyken) sayfayı açar; yürürken yanlışlıkla ağaca gidilmez.
     // Ağaca yönelmek için ona doğru dönmek yeter (bkz. _odakla).
@@ -454,8 +454,8 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
         return;
       }
     }
-    if (!yuru) return;
     final y = yerde(e);
+    if (!yuru && y != null) return; // yerde yürümek çift dokunuşla; göğe tek dokunuş yine o yana döndürür
     if (y != null) {
       // ağacın dibine dokunduysa karşısındaki duruş yerine git (ağaç ekranı kaplamasın, etiketler düzgün dursun)
       for (final a in agaclar) {
@@ -581,7 +581,7 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
             behavior: HitTestBehavior.opaque,
             onTapUp: (g) => _dokun(g.localPosition, yuru: false),
             onDoubleTapDown: (g) => _ciftYer = g.localPosition,
-            onDoubleTap: () => _dokun(_ciftYer), // yolda ilerleme / göğe bakma: çift dokunuş
+            onDoubleTap: () => _dokun(_ciftYer), // yolda ilerleme: çift dokunuş
             onLongPressStart: yk < 0 ? (g) => _capaBirak(g.localPosition) : null, // basılı tutulan yere çapa (ağaç önündeyken ağaca oranlı çapa katmanı)
             // tek parmak: yana kaydırınca dönülür (dünyayı tutup çevirir gibi); iki parmak: yakınlaş / uzaklaş
             onScaleEnd: (d) {
