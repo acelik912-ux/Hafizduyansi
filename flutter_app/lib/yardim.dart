@@ -23,7 +23,7 @@ const yardimBolumleri = <YardimBolum>[
   YardimBolum(Icons.park_rounded, 'Örnek: 1. cüz',
       'Birinci cüz bir bahçedir. Bahçeye girdiğinizde solda Kayısı ağacı sizi karşılar. Kayısı ağacında Fâtiha ve Bakara\'nın ilk ayetleri vardır. Sağdaki İncir ağacında Kur\'an\'ın ikinci sayfası, "İnnellezîne keferû" ile başlayan sayfa vardır. Ağaçlar böyle sırayla sağa sola dizilir ve her biri bir mushaf sayfasıdır.'),
   YardimBolum(Icons.directions_walk_rounded, '3B bahçede gezinme',
-      'Yürümek için yere dokunun. Etrafa bakmak için parmağınızı yana kaydırın. İki parmakla yaklaşıp uzaklaşabilirsiniz. Bir ağaca dokunursanız ağacın karşısına gidersiniz. Ağacın karşısındayken dokunursanız sayfası açılır.'),
+      'Yürümek için yere çift dokunun. Etrafa bakmak için parmağınızı yana kaydırın. İki parmakla yaklaşıp uzaklaşabilirsiniz. Bir ağaca çift dokunursanız ağacın karşısına gidersiniz. Ağacın karşısındayken dokunursanız sayfası açılır.'),
   YardimBolum(Icons.palette_outlined, 'Ayet başları ve beşli renk',
       'Ağacın üzerinde o sayfanın ayetlerinin ilk kelimeleri ve renkli daireleri durur. Ayetler sayfada sırayla beş renkle işaretlenir: siyah, kırmızı, sarı, yeşil, lacivert. Altıncı ayet yine siyah olur ve döngü böyle devam eder. Bu beşli renk düzeni Kur\'an\'ın tamamında aynıdır. Renk, ayetin sayfadaki sırasını hatırlatır. Bir ayet başına dokunursanız ayet açılır.'),
   YardimBolum(Icons.menu_book_rounded, 'Ezber için',
@@ -210,7 +210,7 @@ List<TurAdim> anaTurAdimlari() => [
         hedef: turAnahtar['studyo'],
         baslik: '3B stüdyo',
         kaydir: true,
-        metin: 'Başla bölümünde üç giriş var. 3B stüdyo, ağaçların arasında yürüdüğünüz bahçedir: yürümek için yere dokunun, etrafa bakmak için parmağınızı kaydırın, bir ağaca dokunursanız sayfasına gidersiniz. Derinlikli orman ve ızgara aynı cüze başka yoldan girer.',
+        metin: 'Başla bölümünde üç giriş var. 3B stüdyo, ağaçların arasında yürüdüğünüz bahçedir: yürümek için yere çift dokunun, etrafa bakmak için parmağınızı kaydırın, bir ağaca çift dokunursanız önüne gidersiniz. Derinlikli orman ve ızgara aynı cüze başka yoldan girer.',
       ),
       TurAdim(
         hedef: turAnahtar['nav'],
@@ -232,7 +232,7 @@ List<TurAdim> cuzTurAdimlari(GlobalKey gorunum, GlobalKey gorsel) => [
       ),
       const TurAdim(
         baslik: 'Gezinme',
-        metin: 'Yere dokunarak yürüyün. Parmağınızı yana kaydırarak etrafa bakın. İki parmakla yaklaşıp uzaklaşın. Bir ağaca dokununca yanına gidersiniz, tekrar dokununca sayfası açılır.',
+        metin: 'Yere çift dokunarak yürüyün. Parmağınızı yana kaydırarak etrafa bakın. İki parmakla yaklaşıp uzaklaşın. Bir ağaca çift dokununca yanına gidersiniz; karşısındayken dokununca sayfası açılır.',
       ),
       const TurAdim(
         baslik: 'Çapa bırak',
