@@ -1,0 +1,5 @@
+Fri Dec  4 11:26:07 UTC 2026
+/dev/root       145G   54G   91G  38% /
+Mem:           15983        1056        3018          51       12304       14926
+--- du
+--- build.txt son
