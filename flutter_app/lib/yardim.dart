@@ -4,6 +4,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'veri.dart' show tanitimLinki, ekranKaydiLinki;
 
 import 'ortak.dart';
 
@@ -137,6 +140,18 @@ class _YardimEkranState extends State<YardimEkran> {
               ]),
               const SizedBox(height: 6),
               Text('Sesli anlatım, telefonunuzun kendi Türkçe sesiyle okunur. Bu bir Kur\'an okuyuşu değil, yalnızca kullanım anlatımıdır.', style: ts(R.faint, 12, FontWeight.w400)),
+              if (tanitimLinki.isNotEmpty || ekranKaydiLinki.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Text('Videodan öğren (YouTube)', style: ts(R.text, 16, FontWeight.w700)),
+                if (tanitimLinki.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  _videoKart('Kullanım videosu', 'Uygulamanın nasıl kullanıldığını anlatan video', tanitimLinki),
+                ],
+                if (ekranKaydiLinki.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  _videoKart('Ekran kaydı (sesli anlatım)', 'Ekranı izleyerek, anlatım eşliğinde öğrenin', ekranKaydiLinki),
+                ],
+              ],
               const SizedBox(height: 10),
               for (var i = 0; i < yardimBolumleri.length; i++) ...[
                 const SizedBox(height: 10),
@@ -148,6 +163,22 @@ class _YardimEkranState extends State<YardimEkran> {
       ),
     );
   }
+
+  Widget _videoKart(String baslik, String alt, String link) => Kart(
+        onTap: () => launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication),
+        child: Row(children: [
+          const Icon(Icons.play_circle_outline_rounded, color: R.gold, size: 28),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(baslik, style: ts(R.text, 15, FontWeight.w700)),
+              const SizedBox(height: 2),
+              Text(alt, style: ts(R.sub, 12, FontWeight.w400)),
+            ]),
+          ),
+          const Icon(Icons.open_in_new_rounded, color: R.faint, size: 18),
+        ]),
+      );
 
   Widget _bolum(int i, YardimBolum b) => Kart(
         color: _su == i ? R.primarySoft : R.surface,

@@ -61,6 +61,8 @@ class Sheet {
 const bool sessizSurum = bool.fromEnvironment('SESSIZ');
 // Tanıtım videosunun bağlantısı (YouTube). Boşken Ayarlar'da tanıtım videosu satırı görünmez.
 const String tanitimLinki = '';
+// Ekran kaydı + kendi sesiyle anlatım videosunun bağlantısı (YouTube). Boşken "Nasıl kullanılır?" ekranında görünmez.
+const String ekranKaydiLinki = '';
 
 class Sayfa {
   final String kind; // 'ayat' | 'special'
