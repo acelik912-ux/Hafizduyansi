@@ -60,7 +60,7 @@ class Sheet {
 // Sessiz sürüm (--dart-define=SESSIZ=true): ses paketleri APK'ya girmez, ses ve okuyucu arayüzü gizlenir.
 const bool sessizSurum = bool.fromEnvironment('SESSIZ');
 // Tanıtım videosunun bağlantısı (YouTube). Boşken Ayarlar'da tanıtım videosu satırı görünmez.
-const String tanitimLinki = '';
+const String tanitimLinki = 'https://youtu.be/RtaZ2sxOf9E';
 // Ekran kaydı + kendi sesiyle anlatım videosunun bağlantısı (YouTube). Boşken "Nasıl kullanılır?" ekranında görünmez.
 const String ekranKaydiLinki = '';
 
