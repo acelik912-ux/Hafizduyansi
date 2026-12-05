@@ -10,6 +10,7 @@ import 'veri.dart';
 import 'ozel_gorsel_ekran.dart';
 import 'ozel_gorsel.dart';
 import 'yardim.dart';
+import 'ders.dart';
 
 typedef CuzAc = void Function(int cuz, {int ayah, int tree, int sheet});
 
@@ -350,46 +351,8 @@ class _BugunState extends State<Bugun> {
           ]);
         });
 
-    // Derinlikli orman: ağaçlar uzaktan yakına, soldan sağa zikzak
-    Widget ormanOnizleme() => LayoutBuilder(builder: (c, b) {
-          final w = b.maxWidth, h = b.maxHeight;
-          Widget a(int i, double l, double bt, double s) {
-            final y = agac(i);
-            return y == null ? const SizedBox() : Positioned(left: l, bottom: bt, width: w * s, height: h * s * 1.1, child: img(y));
-          }
-          return Stack(children: [
-            a(4, w * 0.40, h * 0.50, 0.20),
-            a(3, w * 0.10, h * 0.40, 0.30),
-            a(2, w * 0.55, h * 0.28, 0.36),
-            a(1, w * 0.02, h * 0.14, 0.44),
-          ]);
-        });
-
-    // Izgara: 2×2 küçük kart (ağaç + ayet başı etiketi)
-    Widget izgaraOnizleme() => LayoutBuilder(builder: (c, b) {
-          final w = b.maxWidth, h = b.maxHeight;
-          final hu = (w - 30) / 2, yu = (h * 0.62 - 6) / 2;
-          Widget kart(int i) {
-            final y = agac(i);
-            return Container(
-              width: hu, height: yu,
-              decoration: BoxDecoration(color: const Color(0x990A0F1C), borderRadius: BorderRadius.circular(10), border: Border.all(color: R.outline)),
-              padding: const EdgeInsets.fromLTRB(4, 3, 4, 3),
-              child: Column(children: [
-                Expanded(child: y == null ? const SizedBox() : img(y)),
-                Container(height: 5, width: hu * 0.6, margin: const EdgeInsets.only(top: 2), decoration: BoxDecoration(color: R.cream, borderRadius: BorderRadius.circular(3))),
-              ]),
-            );
-          }
-          return Padding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [kart(1), const SizedBox(width: 10), kart(0)]),
-              const SizedBox(height: 6),
-              Row(children: [kart(3), const SizedBox(width: 10), kart(2)]),
-            ]),
-          );
-        });
+    // Ders stüdyosu: boş bahçe, kendi dersin için (önizleme sabit: yalnızca simge)
+    Widget dersOnizleme() => const Center(child: Padding(padding: EdgeInsets.only(bottom: 40), child: Icon(Icons.school_rounded, size: 64, color: Color(0xCCFFFFFF))));
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const Baslik('Başla'),
@@ -402,11 +365,7 @@ class _BugunState extends State<Bugun> {
         const SizedBox(width: 10),
         Expanded(
           flex: 9,
-          child: Column(children: [
-            cerceve(125, 'Derinlikli orman', 'Ağaçlar arasında ilerle', ormanOnizleme(), () => _gir('orman'), yazi: 14.5),
-            const SizedBox(height: 10),
-            cerceve(125, 'Izgara', '20 ağaç tek bakışta', izgaraOnizleme(), () => _gir('kart'), yazi: 14.5),
-          ]),
+          child: cerceve(260, 'Ders stüdyosu', 'Kendi dersini hazırla', dersOnizleme(), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DersListesi(depo: widget.depo))), yazi: 17),
         ),
       ]),
     ]);

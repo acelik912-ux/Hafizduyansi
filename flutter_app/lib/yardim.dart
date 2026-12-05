@@ -241,7 +241,7 @@ List<TurAdim> anaTurAdimlari() => [
         hedef: turAnahtar['studyo'],
         baslik: '3B stüdyo',
         kaydir: true,
-        metin: 'Başla bölümünde üç giriş var. 3B stüdyo, ağaçların arasında yürüdüğünüz bahçedir: yürümek için yere çift dokunun, etrafa bakmak için parmağınızı kaydırın, bir ağaca çift dokunursanız önüne gidersiniz. Derinlikli orman ve ızgara aynı cüze başka yoldan girer.',
+        metin: 'Başla bölümünde iki giriş var. 3B stüdyo, ağaçların arasında yürüdüğünüz bahçedir: yürümek için yere çift dokunun, etrafa bakmak için parmağınızı kaydırın, bir ağaca çift dokunursanız önüne gidersiniz. Ders stüdyosu ise kendi dersiniz için boş bir bahçedir: ders ekler, her ağaca resim ve madde yazarsınız.',
       ),
       TurAdim(
         hedef: turAnahtar['nav'],

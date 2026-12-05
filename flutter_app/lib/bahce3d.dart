@@ -253,7 +253,12 @@ class Bahce3B extends StatefulWidget {
   final void Function(int p, int j) onAyet; // sayfanın j. ayeti
   final void Function(int p)? onIc; // cami içine gir (yalnızca 18. cüz)
   final bool Function(int p) ozel; // 1. cüzün Kayısı ağacı: yalnızca Fâtiha ve Bakara'nın ilk ayet başı
+  // Ders stüdyosu: verilirse ağacın önündeki etiketler ayet görseli yerine bu metinlerdir (renk 0-4: siyah, kırmızı, sarı, yeşil, lacivert)
+  final List<({String metin, int renk})> Function(int p)? metinler;
+  final String Function(int p)? altYazi; // giriş kartındaki alt satır
   const Bahce3B({
+    this.metinler,
+    this.altYazi,
     super.key,
     required this.kimlik,
     required this.pages,
@@ -663,13 +668,14 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
   // Satır yüksekliği ayet sayısına göre küçülür; ikinci ağaç ekranı yok.
   List<Widget> _ayetBaslari(int i, double W, double H, EdgeInsets pad) {
     final page = widget.pages[i];
-    if (page.kind != 'ayat' || page.ayat.isEmpty) return const [];
+    final mt = widget.metinler?.call(i);
+    if (mt == null ? (page.kind != 'ayat' || page.ayat.isEmpty) : mt.isEmpty) return const [];
     final r = cizim.where((c) => c.s.idx == i).map((c) => c.r).firstOrNull;
     if (r == null) return const [];
     final oz = widget.ozel(i);
     final secili = [
-      for (var j = 0; j < page.ayat.length; j++)
-        if (!oz || page.ayat[j].no == 1) j,
+      for (var j = 0; j < (mt?.length ?? page.ayat.length); j++)
+        if (mt != null || !oz || page.ayat[j].no == 1) j,
     ];
     final n = secili.length, satir = 1 + n ~/ 2;
     // yerleşim tamamen ağacın ekrandaki boyutuna oranlı: etiketler ağaca basılmış gibi, bakış dönünce
@@ -688,7 +694,7 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
       final y = oz ? r.top + r.height * (0.34 + m * 0.15) : ust + s * sh + (sh - lh) / 2;
       final yan = oz || m == 0 ? 0 : (m.isOdd ? 1 : -1); // 0 orta, 1 sağ, -1 sol
       final left = yan == 0 ? cx - lw / 2 : (yan > 0 ? cx + r.width * 0.5 - lw + kay : cx - r.width * 0.5 - kay);
-      final renk = oz ? 2 : page.renkOf(j); // Kayısı'da sarı
+      final renk = oz ? 2 : (mt != null ? mt[j].renk.clamp(0, 4) : page.renkOf(j)); // Kayısı'da sarı
       final meyve = Container(
         width: fd,
         height: fd,
@@ -699,7 +705,17 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
           border: Border.all(color: renk == 0 ? const Color(0xE6EBEBEB) : fruitCol[renk], width: renk == 0 ? 4.5 : 3), // halka içe doğru kalınlaşır (daire boyu sabit, ayete yaklaşmaz)
         ),
       );
-      final etiket = Expanded(child: AyetEtiket(page.ayat[j].start.path, double.infinity, lh, border: fruitCol[renk], radius: 12));
+      final etiket = Expanded(
+        child: mt == null
+            ? AyetEtiket(page.ayat[j].start.path, double.infinity, lh, border: fruitCol[renk], radius: 12)
+            : Container(
+                height: lh,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                decoration: BoxDecoration(color: R.cream, borderRadius: BorderRadius.circular(12), border: Border.all(color: fruitCol[renk], width: 4)),
+                child: FittedBox(fit: BoxFit.scaleDown, child: Text(mt[j].metin, maxLines: 1, style: ts(R.ink, 40, FontWeight.w800))),
+              ),
+      );
       out.add(
         Positioned(
           left: left,
@@ -734,7 +750,9 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('${i + 1} · ${widget.ad(i)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(Colors.white, 14, FontWeight.w700)),
-                  if (sade)
+                  if (widget.altYazi != null)
+                    Text(widget.altYazi!(i), style: ts(R.sub, 12, FontWeight.w500))
+                  else if (sade)
                     Text(widget.ozel(i) ? 'Fâtiha · Bakara · ${widget.birim} sayfasını aç' : '${p.ayat.length} ayet · ${widget.birim} sayfasını aç', style: ts(R.sub, 12, FontWeight.w500))
                   else ...[
                     const SizedBox(height: 4),

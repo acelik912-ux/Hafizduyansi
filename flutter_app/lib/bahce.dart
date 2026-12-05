@@ -134,17 +134,6 @@ class _CuzOkuyucuState extends State<CuzOkuyucu> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Bahçe görünümü', style: ts(R.text, 18, FontWeight.w700)),
-            const SizedBox(height: 14),
-            _secenek(c, Icons.view_in_ar_rounded, '3B bahçe', 'Ağaçların arasında yürü, istediğin ağaca dokun', tercih.bahce == '3d', () => tercih.degistir((t) => t.bahce = '3d')),
-            const SizedBox(height: 10),
-            _secenek(c, Icons.forest_rounded, 'Derinlikli orman', 'Aşağı çekerek ağaçlar arasında ilerle', tercih.bahce == 'orman', () => tercih.degistir((t) => t.bahce = 'orman')),
-            const SizedBox(height: 10),
-            _secenek(c, Icons.grid_view_rounded, 'Kartlar ve orman yolu', '20 ağaç tek bakışta, dere boyunca patika', tercih.bahce == 'kart', () {
-              tercih.degistir((t) => t.bahce = 'kart');
-              gview = 'grid';
-            }),
-            const SizedBox(height: 10),
             Kart(
               onTap: () { Navigator.pop(c); Navigator.of(context).push(MaterialPageRoute(builder: (_) => const YardimEkran())); },
               color: R.surface2,
@@ -162,6 +151,7 @@ class _CuzOkuyucuState extends State<CuzOkuyucu> {
     );
   }
 
+  // ignore: unused_element
   Widget _secenek(BuildContext c, IconData ic, String t, String s, bool on, VoidCallback f) => Kart(
         onTap: () { f(); Navigator.pop(c); },
         color: on ? R.primarySoft : R.surface2,

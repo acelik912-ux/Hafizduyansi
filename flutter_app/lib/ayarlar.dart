@@ -101,27 +101,6 @@ class _AyarlarState extends State<Ayarlar> {
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(children: [
             _anahtar(Icons.dark_mode_rounded, 'Gece modu', 'Ekranı karartır, gözü yormaz', t.night, (v) => t.degistir((x) => x.night = v)),
-            const Divider(height: 1, color: R.outline, indent: 56),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _etiket(Icons.forest_rounded, 'Bahçe görünümü'),
-                const SizedBox(height: 10),
-                SizedBox(
-                  width: double.infinity,
-                  child: SegmentedButton<String>(
-                    showSelectedIcon: false,
-                    segments: const [
-                      ButtonSegment(value: '3d', label: Text('3B bahçe'), icon: Icon(Icons.view_in_ar_rounded)),
-                      ButtonSegment(value: 'orman', label: Text('Orman'), icon: Icon(Icons.forest_rounded)),
-                      ButtonSegment(value: 'kart', label: Text('Kartlar'), icon: Icon(Icons.grid_view_rounded)),
-                    ],
-                    selected: {t.bahce},
-                    onSelectionChanged: (s) => t.degistir((x) => x.bahce = s.first),
-                  ),
-                ),
-              ]),
-            ),
           ]),
         ),
         if (!sessizSurum) const Baslik('Ses'),

@@ -255,7 +255,7 @@ class Tercihler extends ChangeNotifier {
         final m = jsonDecode(v) as Map;
         night = m['night'] ?? night;
         auto = m['auto'] ?? auto;
-        bahce = m['bahce'] ?? (m['forest'] == false ? 'kart' : bahce); // eski 'forest' tercihinden geçiş
+        bahce = '3d'; // yalnız 3B stüdyo kaldı (orman ve ızgara kaldırıldı)
         cuzGor = m['cuzGor'] ?? cuzGor;
         zoom = (m['zoom'] as num?)?.toDouble() ?? zoom;
         mealSize = (m['mealSize'] as num?)?.toDouble() ?? mealSize;
