@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -130,6 +131,26 @@ class DersDeposu extends ChangeNotifier {
 
   DersKonu _konuKopya(DersKonu k, int kid, String ad) => DersKonu(kid, ad, [for (final m in k.maddeler) DersMadde(m.baslik, m.metin, m.renk)]);
 
+  /// Bir cüzün ana görsellerinden (ağaç/kuş/maden… resimleri) ders yapar; Kur'an sayfaları ve ayetler alınmaz.
+  Future<Ders> cuzdenDers(Depo depo, Cuz cd) async {
+    final t = depo.temaOf(cd.no);
+    final d = Ders(++_sonId, cd.name, t.sahne, 1, []);
+    for (var i = 0; i < cd.pages.length; i++) {
+      final k = DersKonu(d.sonKid++, depo.adOf(cd, i), []);
+      d.konular.add(k);
+      final yol = depo.agacOf(cd, i);
+      if (yol == null) continue;
+      try {
+        final b = yol.startsWith('ozel:') ? ozelGorsel.bayt(yol) : (await rootBundle.load(yol)).buffer.asUint8List();
+        if (b != null) await ozelGorsel.kaydet(d.gorselNo, k.kid, b);
+      } catch (_) {}
+    }
+    if (d.konular.isEmpty) d.konular.add(DersKonu(d.sonKid++, 'Konu 1', []));
+    dersler.add(d);
+    await kaydet();
+    return d;
+  }
+
   /// Konunun kopyasını aynı derse ekler (resmiyle birlikte).
   Future<DersKonu> konuCogalt(Ders d, DersKonu k) async {
     final y = _konuKopya(k, d.sonKid++, '${k.ad} (kopya)');
@@ -177,6 +198,40 @@ class _DersListesiState extends State<DersListesi> {
   void _y() { if (mounted) setState(() {}); }
 
   void _ac(Ders d) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DersStudyosu(depo: widget.depo, ders: d)));
+
+  Future<void> _cuzden() async {
+    final d = widget.depo;
+    final no = await showModalBottomSheet<int>(
+      context: context,
+      backgroundColor: R.surface,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(c).height * 0.75),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            children: [
+              Text('Hangi cüzün görselleri?', style: ts(R.text, 18, FontWeight.w700)),
+              Padding(padding: const EdgeInsets.only(top: 4, bottom: 8), child: Text('Yalnızca ana görseller (ağaç, kuş, maden…) kopyalanır; Kur\'an sayfası ve ayet gelmez.', style: ts(R.sub, 12.5, FontWeight.w400))),
+              for (final n in (d.cuz.keys.toList()..sort()))
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text('$n. ${d.cuz[n]!.name}', style: ts(R.text, 15)),
+                  subtitle: Text('${d.cuz[n]!.pages.length} görsel', style: ts(R.sub, 12, FontWeight.w400)),
+                  onTap: () => Navigator.pop(c, n),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (no == null || !mounted) return;
+    bilgi(context, 'Ders hazırlanıyor…');
+    final y = await dersDeposu.cuzdenDers(d, d.cuz[no]!);
+    if (mounted) _ac(y);
+  }
 
   Future<void> _yeni() async {
     final ad = TextEditingController();
@@ -230,7 +285,11 @@ class _DersListesiState extends State<DersListesi> {
   Widget build(BuildContext context) {
     final l = dersDeposu.dersler;
     return Scaffold(
-      appBar: AppBar(backgroundColor: R.bg, title: Text('Ders stüdyosu', style: ts(R.text, 18, FontWeight.w700))),
+      appBar: AppBar(
+        backgroundColor: R.bg,
+        title: Text('Ders stüdyosu', style: ts(R.text, 18, FontWeight.w700)),
+        actions: [IconButton(tooltip: 'Cüzün görsellerinden ders yap', icon: const Icon(Icons.auto_awesome_motion_rounded), onPressed: _cuzden)],
+      ),
       floatingActionButton: FloatingActionButton.extended(onPressed: _yeni, icon: const Icon(Icons.add_rounded), label: const Text('Yeni ders')),
       body: !dersDeposu.yuklendi
           ? const Center(child: CircularProgressIndicator())
