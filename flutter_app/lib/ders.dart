@@ -116,6 +116,31 @@ class DersDeposu extends ChangeNotifier {
     await kaydet();
   }
 
+  /// Dersin kopyasını yapar (konular, maddeler ve resimler dahil); şablon gibi kullanılabilir.
+  Future<Ders> dersCogalt(Ders d) async {
+    final y = Ders(++_sonId, '${d.ad} (kopya)', d.sahne, d.sonKid, [for (final k in d.konular) _konuKopya(k, k.kid, k.ad)]);
+    for (final k in d.konular) {
+      final yol = ozelGorsel.yol(d.gorselNo, k.kid), b = yol == null ? null : ozelGorsel.bayt(yol);
+      if (b != null) await ozelGorsel.kaydet(y.gorselNo, k.kid, b);
+    }
+    dersler.add(y);
+    await kaydet();
+    return y;
+  }
+
+  DersKonu _konuKopya(DersKonu k, int kid, String ad) => DersKonu(kid, ad, [for (final m in k.maddeler) DersMadde(m.baslik, m.metin, m.renk)]);
+
+  /// Konunun kopyasını aynı derse ekler (resmiyle birlikte).
+  Future<DersKonu> konuCogalt(Ders d, DersKonu k) async {
+    final y = _konuKopya(k, d.sonKid++, '${k.ad} (kopya)');
+    final yol = ozelGorsel.yol(d.gorselNo, k.kid), b = yol == null ? null : ozelGorsel.bayt(yol);
+    if (b != null) await ozelGorsel.kaydet(d.gorselNo, y.kid, b);
+    d.konular.insert(d.konular.indexOf(k) + 1, y);
+    d.surum++;
+    await kaydet();
+    return y;
+  }
+
   Future<void> dersSil(Ders d) async {
     for (final k in d.konular) {
       await ozelGorsel.sil(d.gorselNo, k.kid);
@@ -232,6 +257,14 @@ class _DersListesiState extends State<DersListesi> {
                                 Text(d.ad, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(R.text, 16, FontWeight.w700)),
                                 Text('${d.konular.length} konu · ${d.konular.fold<int>(0, (a, k) => a + k.maddeler.length)} madde', style: ts(R.sub, 12.5, FontWeight.w500)),
                               ]),
+                            ),
+                            IconButton(
+                              tooltip: 'Dersi kopyala',
+                              onPressed: () async {
+                                await dersDeposu.dersCogalt(d);
+                                if (mounted) bilgi(context, 'Kopyası eklendi');
+                              },
+                              icon: const Icon(Icons.copy_rounded, color: R.sub),
                             ),
                             IconButton(onPressed: () => _sil(d), icon: const Icon(Icons.delete_outline_rounded, color: R.sub)),
                           ]),
@@ -439,6 +472,17 @@ class _KonuSayfasiState extends State<KonuSayfasi> {
         backgroundColor: R.bg,
         title: Text('${d.ad} · konu', style: ts(R.text, 16, FontWeight.w700)),
         actions: [
+          IconButton(
+            tooltip: 'Konuyu kopyala',
+            icon: const Icon(Icons.copy_rounded),
+            onPressed: () async {
+              await dersDeposu.konuCogalt(d, k);
+              if (mounted) {
+                bilgi(context, 'Kopyası bahçeye eklendi');
+                Navigator.of(context).pop();
+              }
+            },
+          ),
           if (d.konular.length > 1)
             IconButton(
               tooltip: 'Konuyu sil',
