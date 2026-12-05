@@ -529,7 +529,7 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
     for (final s in agaclar) {
       final c = kamera(s.x, s.z), d = c.dy;
       if (d < _yakin || d > _gorus) continue;
-      final h = _agacH / d * f, w = h * 0.75, x = W / 2 + c.dx / d * f, y = yH + _goz / d * f;
+      final h = _agacH / d * f * nesneOlcek.al(widget.kimlik, s.idx), w = h * 0.75, x = W / 2 + c.dx / d * f, y = yH + _goz / d * f;
       if (x + w / 2 < 0 || x - w / 2 > W) continue;
       out.add(_Cizim(s, Rect.fromLTWH(x - w / 2, y - h * 0.99, w, h), d)); // görselde ağacın dibi alttan %1 yukarıda
     }
@@ -761,7 +761,31 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 6),
+            // resmi küçült / büyüt (yalnız bu nesne; dokununca 1×)
+            for (final e in const [(-0.1, Icons.remove_rounded), (0.1, Icons.add_rounded)]) ...[
+              Bas(
+                onTap: () async {
+                  await nesneOlcek.ayarla(widget.kimlik, i, nesneOlcek.al(widget.kimlik, i) + e.$1);
+                  if (mounted) setState(() {});
+                },
+                child: Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(color: const Color(0x33FFFFFF), shape: BoxShape.circle, border: Border.all(color: R.glassLine)),
+                  child: Icon(e.$2, color: Colors.white, size: 20),
+                ),
+              ),
+              const SizedBox(width: 4),
+            ],
+            Bas(
+              onTap: () async {
+                await nesneOlcek.ayarla(widget.kimlik, i, 1.0);
+                if (mounted) setState(() {});
+              },
+              child: SizedBox(width: 38, child: Text('${(nesneOlcek.al(widget.kimlik, i) * 100).round()}%', textAlign: TextAlign.center, style: ts(R.sub, 11.5, FontWeight.w600))),
+            ),
+            const SizedBox(width: 4),
             if (widget.onIc != null) ...[
               Bas(
                 onTap: () => widget.onIc!(i),

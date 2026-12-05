@@ -92,6 +92,37 @@ class OzelGorsel extends ChangeNotifier {
 
 final ozelGorsel = OzelGorsel();
 
+/// 3B bahçedeki her nesnenin (ağaç/kuş/maden/ders konusu…) boy ayarı: 1,0 = normal. Anahtar 'kimlik_sıra'.
+class NesneOlcek {
+  static const _pref = 'hd_olcek_v1';
+  final Map<String, double> _m = {};
+  double al(int kimlik, int i) => _m['${kimlik}_$i'] ?? 1.0;
+  Future<void> yukle() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      final j = sp.getString(_pref);
+      if (j != null) {
+        (jsonDecode(j) as Map).forEach((k, v) => _m['$k'] = (v as num).toDouble());
+      }
+    } catch (_) {}
+  }
+
+  Future<void> ayarla(int kimlik, int i, double v) async {
+    final x = v.clamp(0.4, 2.5).toDouble();
+    if ((x - 1.0).abs() < 0.001) {
+      _m.remove('${kimlik}_$i');
+    } else {
+      _m['${kimlik}_$i'] = x;
+    }
+    try {
+      final sp = await SharedPreferences.getInstance();
+      await sp.setString(_pref, jsonEncode(_m));
+    } catch (_) {}
+  }
+}
+
+final nesneOlcek = NesneOlcek();
+
 // ----------------------------------------------------------------- görüntü işleme
 class RgbaResim {
   final Uint8List px; // düz (straight) RGBA

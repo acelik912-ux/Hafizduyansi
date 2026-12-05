@@ -98,6 +98,7 @@ class _KokState extends State<Kok> {
     try {
       await tercih.yukle();
       await ozelGorsel.yukle();
+      await nesneOlcek.yukle();
       await kendiSes.yukle();
       await ezber.yukle();
       await namaz.yukle();
