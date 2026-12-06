@@ -1,4 +1,4 @@
-name: Flutter iOS (imzasız deneme derlemesi)
+name: Flutter iOS (imzasız .ipa)
 # Elle çalıştır: GitHub > Actions > "Flutter iOS" > Run workflow.
 # Apple Developer hesabı GEREKMEZ: `--no-codesign` ile yalnızca "iPhone için derleniyor mu?" kontrol edilir; çıktı yüklenmez/yayınlanmaz.
 # Gerçek iPhone'a kurmak / TestFlight için Apple Developer üyeliği (99 USD/yıl) ve imza gerekir (henüz yok).
@@ -13,7 +13,9 @@ on:
 jobs:
   ios:
     runs-on: macos-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: flutter_app
@@ -45,4 +47,18 @@ jobs:
             du -sh build/ios/iphoneos/Runner.app | while read -r l; do echo "::notice::Runner.app boyutu: $l"; done
             ls build/ios/iphoneos | while read -r l; do echo "::notice::çıktı: $l"; done
           fi
+          exit $kod
+      - name: Imzasız .ipa paketle ve Release yap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          rm -rf Payload && mkdir Payload && cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry hafiz-dunyasi-IMZASIZ.ipa Payload > zip.txt 2>&1
+          boyut=$(stat -f %z hafiz-dunyasi-IMZASIZ.ipa)
+          echo "::notice::ipa boyutu: $boyut bayt ($((boyut/1048576)) MiB); Release sınırı 2048 MiB"
+          if [ "$boyut" -gt 2147483648 ]; then echo "::error::ipa 2 GiB'ı aşıyor, Release'e yüklenemez"; exit 1; fi
+          gh release create "ios-${GITHUB_RUN_NUMBER}" hafiz-dunyasi-IMZASIZ.ipa --repo "$GITHUB_REPOSITORY" --title "iOS ${GITHUB_RUN_NUMBER} (imzasız)" --notes "İmzasız .ipa: yalnızca Sideloadly/AltStore ile kendi Apple kimliğinle imzalanarak kurulur." --prerelease > rel.txt 2>&1
+          kod=$?
+          if [ $kod -ne 0 ]; then tail -8 rel.txt | while read -r l; do echo "::error::release: $l"; done; fi
           exit $kod
