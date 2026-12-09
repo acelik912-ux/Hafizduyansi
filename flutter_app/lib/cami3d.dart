@@ -544,17 +544,16 @@ class _Salon {
 
   void _ayetNokta() {
     final nok = <_V>[];
-    nok.add(_V(0, math.min(p.spring * 1.25, 7.5) + 1.3, D - 0.3)); // mihrabın üstü
     final xm = math.min(hw - 2.2, p.bw * 0.9 + 1.0);
-    nok.add(_V(xm, 6.1, D - 1.2)); // minber
-    nok.add(_V(-xm, 3.2, D - 1.6)); // kürsü
-    // yan duvar pencereleri
-    // okuma yolu: mihrap → minber → kürsü → sağ duvar (kıbleden girişe) → sol duvar (girişten kıbleye) → kubbe / tavan
     final wy = p.spring * 0.38 + math.min(p.spring * 0.78, 5) + 0.7;
-    for (var j = p.nz - 1; j >= 0; j--) {
+    // okuma yolu (girişten bakınca): sağ duvar girişten öne doğru → öndeki minber, mihrap, kürsü (sağdan sola) → sol duvar önden girişe doğru → kubbe / tavan
+    for (var j = 0; j < p.nz; j++) {
       nok.add(_V(hw - 0.3, wy, _cz(j)));
     }
-    for (var j = 0; j < p.nz; j++) {
+    nok.add(_V(xm, 6.1, D - 1.2)); // minber (sağda)
+    nok.add(_V(0, math.min(p.spring * 1.25, 7.5) + 1.3, D - 0.3)); // mihrabın üstü (ortada)
+    nok.add(_V(-xm, 3.2, D - 1.6)); // kürsü (solda)
+    for (var j = p.nz - 1; j >= 0; j--) {
       nok.add(_V(-hw + 0.3, wy, _cz(j)));
     }
     // büyük kubbe kasnağı ya da tavan
@@ -735,7 +734,7 @@ class _CamiIciState extends State<CamiIci> with SingleTickerProviderStateMixin {
               child: Cam(
                 radius: 18,
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                child: Text('Ayetler numaralı: 1 mihrapta, sonra sağ duvar, sol duvar, kubbe', style: ts(Colors.white, 13)),
+                child: Text('Ayetler numaralı: sağ girişten öne, öndeki minber-mihrap-kürsü, sonra sol duvarla girişe, kubbe', style: ts(Colors.white, 13)),
               ),
             ),
           ),
