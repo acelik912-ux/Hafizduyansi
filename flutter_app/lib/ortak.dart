@@ -216,6 +216,10 @@ class Dugme extends StatelessWidget {
 }
 
 // Ayet başı / sayfa başı etiketi (krem zemin + ince altın kenar: mushaf görselleriyle uyumlu)
+/// Ayetin 5'li döngü rengiyle (siyah, kırmızı, sarı, yeşil, lacivert) doldurulmuş zemin: renk belirgin,
+/// ama yazı (siyah) net okunsun diye zemin krem üzerine ~%45 renk karışımıdır.
+Color ayetDolgu(Color renk, [Color taban = R.cream]) => Color.alphaBlend(renk.withAlpha(115), taban);
+
 class AyetEtiket extends StatelessWidget {
   final String path;
   final double w, h;
@@ -227,7 +231,7 @@ class AyetEtiket extends StatelessWidget {
         width: w, height: h, alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
         decoration: BoxDecoration(
-          color: R.cream, borderRadius: BorderRadius.circular(radius), border: Border.all(color: border, width: border == R.creamLine ? 1.5 : 5), // 5'li döngü renkli etiketler kalın
+          color: border == R.creamLine ? R.cream : ayetDolgu(border), borderRadius: BorderRadius.circular(radius), border: Border.all(color: border, width: border == R.creamLine ? 1.5 : 5), // 5'li döngü renkli etiketler kalın
           boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 2))],
         ),
         child: img(path),
