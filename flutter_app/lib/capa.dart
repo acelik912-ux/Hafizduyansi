@@ -115,12 +115,33 @@ Future<CapaSonuc?> capaSor(BuildContext context, {Capa? mevcut, bool tasinabilir
       }
       return AlertDialog(
         backgroundColor: R.surface,
-        title: Text(mevcut == null ? 'Çapa bırak' : 'Çapayı düzenle', style: ts(R.text, 18, FontWeight.w700)),
+        titlePadding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+        contentPadding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        // Başlık, seçilen çapanın önizlemesi ve boyut ayarı HER ZAMAN üstte sabit kalır (liste kayarken kaybolmaz)
+        title: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(mevcut == null ? 'Çapa bırak' : 'Çapayı düzenle', style: ts(R.text, 18, FontWeight.w700)),
+          SizedBox(
+            height: 64,
+            child: Center(child: CapaDugme(metin: ctl.text.trim().isEmpty && onizleme == null ? '📌' : ctl.text.trim(), bayt: onizleme, onTap: () {}, olcek: olcek.clamp(0.5, 1.5))),
+          ),
+          Row(children: [
+            Text('Boyut: ${(olcek * 100).round()}%', style: ts(R.sub, 13, FontWeight.w600)),
+            Expanded(
+              child: SliderTheme(
+                data: SliderTheme.of(c).copyWith(trackHeight: 3, overlayShape: const RoundSliderOverlayShape(overlayRadius: 14)),
+                child: Slider(value: olcek, min: 0.5, max: 3.0, divisions: 25, activeColor: R.gold, onChanged: (v) => setS(() => olcek = v)),
+              ),
+            ),
+          ]),
+          const Divider(height: 1),
+        ]),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             TextField(
               controller: ctl,
               autofocus: mevcut == null,
+              onChanged: (_) => setS(() {}),
               maxLength: 120,
               minLines: 1,
               maxLines: 4,
@@ -189,19 +210,6 @@ Future<CapaSonuc?> capaSor(BuildContext context, {Capa? mevcut, bool tasinabilir
                 label: Text('Küçük resim ekle', style: ts(R.gold, 14, FontWeight.w600)),
               ),
             const SizedBox(height: 6),
-            Text('Boyut: ${(olcek * 100).round()}%', style: ts(R.sub, 13, FontWeight.w600)),
-            Slider(
-              value: olcek,
-              min: 0.5,
-              max: 3.0,
-              divisions: 25,
-              activeColor: R.gold,
-              onChanged: (v) => setS(() => olcek = v),
-            ),
-            SizedBox(
-              height: 70,
-              child: Center(child: CapaDugme(metin: ctl.text.trim().isEmpty && onizleme == null ? '📌' : ctl.text.trim(), bayt: onizleme, onTap: () {}, olcek: olcek.clamp(0.5, 1.6))),
-            ),
           ]),
         ),
         actions: [
@@ -225,29 +233,64 @@ class CapaDugme extends StatelessWidget {
   final VoidCallback onTap;
   final bool tasinabilir; // sabitlenmemiş: yeşil kenar
   final double olcek;
-  const CapaDugme({super.key, required this.metin, required this.onTap, this.bayt, this.tasinabilir = false, this.olcek = 1.0});
+  /// Verilirse sağ alt köşede çapraz çift okla (⤡) boyut tutacağı görünür; sürükleyince yeni ölçek bildirilir.
+  final void Function(double yeniOlcek)? onOlcek;
+  final VoidCallback? onOlcekBitti;
+  const CapaDugme({super.key, required this.metin, required this.onTap, this.bayt, this.tasinabilir = false, this.olcek = 1.0, this.onOlcek, this.onOlcekBitti});
   @override
-  Widget build(BuildContext context) => Transform.scale(
-      scale: olcek,
-      child: Bas(
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 36, minHeight: 36, maxWidth: 120),
-          padding: EdgeInsets.symmetric(horizontal: bayt != null ? 4 : 10, vertical: bayt != null ? 4 : 6),
-          decoration: BoxDecoration(
-            color: const Color(0xE6FFF8E1),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: tasinabilir ? R.primary : R.gold, width: tasinabilir ? 2.5 : 1.5),
-            boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 6, offset: Offset(0, 2))],
-          ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (bayt != null) ClipRRect(borderRadius: BorderRadius.circular(12), child: Image.memory(bayt!, width: 30, height: 30, fit: BoxFit.cover, gaplessPlayback: true)),
-            if (bayt != null && metin.isNotEmpty) const SizedBox(width: 4),
-            if (metin.isNotEmpty || bayt == null)
-              Flexible(child: Text(metin.isEmpty ? '📌' : metin, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, color: Color(0xFF3A2A10), fontWeight: FontWeight.w600))),
-          ]),
+  Widget build(BuildContext context) {
+    final govde = Bas(
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minWidth: 36, minHeight: 36, maxWidth: 120),
+        padding: EdgeInsets.symmetric(horizontal: bayt != null ? 4 : 10, vertical: bayt != null ? 4 : 6),
+        decoration: BoxDecoration(
+          color: const Color(0xE6FFF8E1),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: tasinabilir ? R.primary : R.gold, width: tasinabilir ? 2.5 : 1.5),
+          boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 6, offset: Offset(0, 2))],
         ),
-      ));
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (bayt != null) ClipRRect(borderRadius: BorderRadius.circular(12), child: Image.memory(bayt!, width: 30, height: 30, fit: BoxFit.cover, gaplessPlayback: true)),
+          if (bayt != null && metin.isNotEmpty) const SizedBox(width: 4),
+          if (metin.isNotEmpty || bayt == null)
+            Flexible(child: Text(metin.isEmpty ? '📌' : metin, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, color: Color(0xFF3A2A10), fontWeight: FontWeight.w600))),
+        ]),
+      ),
+    );
+    return Transform.scale(
+      scale: olcek,
+      child: onOlcek == null
+          ? govde
+          : Stack(clipBehavior: Clip.none, children: [
+              Padding(padding: const EdgeInsets.only(right: 18, bottom: 18), child: govde),
+              Positioned(
+                right: 0,
+                bottom: 0,
+                width: 40,
+                height: 40,
+                // büyüdükçe tutaç da büyümesin: ters ölçek (küçükken olduğu gibi kalır)
+                child: Transform.scale(
+                  scale: olcek > 1 ? 1 / olcek : 1,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onPanUpdate: (g) => onOlcek!((olcek + (g.delta.dx + g.delta.dy) / 2 / 70).clamp(0.5, 3.0)),
+                    onPanEnd: (_) => onOlcekBitti?.call(),
+                    onPanCancel: () => onOlcekBitti?.call(),
+                    child: Center(
+                      child: Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(color: R.primary, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 1.5), boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 4, offset: Offset(0, 1))]),
+                        child: const Icon(Icons.open_in_full_rounded, color: Colors.white, size: 16),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ]),
+    );
+  }
 }
 
 /// Dışarıdan çapa eklemek için (örn. mushaf sayfasının üstündeki 📌 düğmesi).
@@ -354,7 +397,17 @@ class _CapaKatmanState extends State<CapaKatman> {
                   cp.z = (cp.z + g.delta.dy / ah).clamp(serbest ? lo : 0.02, serbest ? hi : 0.98);
                 }),
                 onPanEnd: liste[i].sabit ? null : (_) => _kaydet(),
-                child: Center(child: CapaDugme(metin: liste[i].metin, bayt: liste[i].bayt, tasinabilir: !liste[i].sabit, olcek: liste[i].olcek, onTap: () => _duzenle(i))),
+                child: Center(
+                  child: CapaDugme(
+                    metin: liste[i].metin,
+                    bayt: liste[i].bayt,
+                    tasinabilir: !liste[i].sabit,
+                    olcek: liste[i].olcek,
+                    onTap: () => _duzenle(i),
+                    onOlcek: (v) => setState(() => liste[i].olcek = v),
+                    onOlcekBitti: _kaydet,
+                  ),
+                ),
               ),
             ),
           // taşınabilir çapanın yanında ✓: basınca çapa o yerde sabitlenir

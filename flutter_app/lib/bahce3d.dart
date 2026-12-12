@@ -519,7 +519,15 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
       if (d < 0.6 || d > 30) continue;
       final x = widget.W / 2 + c.dx / d * F, y = ufuk + (_goz - 1.1) / d * F;
       if (x < -40 || x > widget.W + 40 || y < widget.pad.top + 60 || y > widget.H - widget.pad.bottom - 20) continue;
-      out.add(Positioned(left: x - 60, top: y - 24, width: 120, child: Center(child: CapaDugme(metin: cp.metin, bayt: cp.bayt, olcek: cp.olcek, onTap: () => _capaDuzenle(i)))));
+      out.add(Positioned(left: x - 60, top: y - 24, width: 120, child: Center(
+          child: CapaDugme(
+            metin: cp.metin,
+            bayt: cp.bayt,
+            olcek: cp.olcek,
+            onTap: () => _capaDuzenle(i),
+            onOlcek: (v) => setState(() => cp.olcek = v),
+            onOlcekBitti: () => CapaDeposu.kaydet(widget.kimlik, capalar),
+          ))));
     }
     return out;
   }
