@@ -1,5 +1,5 @@
 // YARDIM: "Nasıl kullanılır?" ekranı (yazılı + sesli) ve ilk açılış tanıtım turu (şeffaf delikli yönlendirme).
-// Sesli anlatım telefonun kendi Türkçe sesiyle (flutter_tts) okunur; Kur'an kıraati değil, yalnızca kullanım anlatımıdır.
+// Sesli anlatım telefonun kendi Türkçe sesiyle (flutter_tts) okunur; Kur'an kıraati değil, yalnızca kullanım anlatımıdır. Elif-Ba sesleri ayrıca Türkçe erkek sesiyle önceden üretilmiş kısa kayıtlardır (internetten gelir, kıraat değildir).
 // Her şey sabit: yanıp sönme, nabız, kayma yok. Puan/ilerleme takibi yok.
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -39,6 +39,8 @@ const yardimBolumleri = <YardimBolum>[
       'Merasim sekmesinde dualar, Mevlid-i Şerif ve ilahi sözleri vardır. Üstteki kutudan başlığa ya da sözün kendisine göre arayabilirsiniz. Sağ üstteki artı düğmesiyle kendi dualarınızı, mevlid ya da ilahi sözlerinizi ekleyebilirsiniz; bunlar yalnızca bu telefonda saklanır. İsterseniz Ayarlar\'dan ana ekran bölümlerini kapatabilirsiniz.'),
   YardimBolum(Icons.bookmark_rounded, 'Ezberlerim',
       'Ezberlerim sekmesinde ezberlediğiniz cüzleri, sûreleri, sayfaları ve ayetleri kendiniz kaydedersiniz. Ekle düğmesine basın, türünü seçin ve Kaydet deyin. Listedeki bir satıra dokunursanız o yer açılır. Listede puan, yüzde ya da sıralama yoktur; yalnızca sizin işaretledikleriniz durur. Bilgiler yalnızca bu telefonda saklanır.'),
+  YardimBolum(Icons.translate_rounded, 'Elif-Ba (Kur\'an okumaya hazırlık)',
+      'Elif-Ba sekmesinde Kur\'an harflerini adım adım öğrenirsiniz. Harfler: 28 harf, her biri için bir resim ve bir kelime vardır; karta dokununca harfin adı sesli söylenir, köşedeki bilgi düğmesi harfin sayfasını açar (yazılış şekilleri ve üstün, esre, ötre heceleri). Harekeler: üstün, esre, ötre, sükûn, şedde, tenvin, med ve hemze; kutulara dokununca okunuşu duyulur. Kelimeler: iki ve üç harfli kelimeler; dokununca okunur. Tecvit: temel kuralların kısa özeti. Bu bölümdeki sesler Türkçe konuşan bir erkek sesidir ve yaklaşık okunuş içindir; Kur\'an okuyuşu değildir. Ses ilk dokunuşta internetten inip telefona kaydedilir, sonra internetsiz çalar. Doğru okuyuşu mutlaka bir hocadan öğrenin.'),
   YardimBolum(Icons.access_time_filled_rounded, 'Namaz vakitleri',
       'Namaz sekmesinde Konumumu bul düğmesine basarsanız vakitler bulunduğunuz yere göre hesaplanır; bunun için internet gerekmez. İsterseniz İl seç düğmesiyle il merkezini seçebilirsiniz. Oklarla önceki ve sonraki günlere bakabilirsiniz. Vakitler Diyanet yöntemiyle hesaplanır, Diyanet takvimiyle bir iki dakika fark olabilir.'),
   YardimBolum(Icons.spa_outlined, 'Başka',
@@ -247,6 +249,11 @@ List<TurAdim> anaTurAdimlari() => [
         hedef: turAnahtar['nav'],
         baslik: 'Cüzler',
         metin: 'Cüzler sekmesinde 30 cüzün hepsi var. Her cüz ayrı bir dünya: bahçe, mağara, çayır. Bir cüze girince üstteki Görünüm düğmesiyle 3B bahçe, derinlikli orman ve kartlar arasında geçiş yapabilirsiniz.',
+      ),
+      TurAdim(
+        hedef: turAnahtar['nav'],
+        baslik: 'Elif-Ba',
+        metin: 'Kur\'an okumayı yeni öğreniyorsanız Elif-Ba sekmesinden başlayın. Harflere, harekelere ve kelimelere dokununca sesli okunuşunu duyarsınız. Tecvit kuralları da orada.',
       ),
     ];
 
