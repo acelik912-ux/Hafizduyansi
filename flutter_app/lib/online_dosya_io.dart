@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
-Future<String?> onlineKlasor() async {
+Future<String?> onlineKlasor([String alt = 'online_ses']) async {
   try {
-    final d = Directory('${(await getApplicationDocumentsDirectory()).path}/online_ses');
+    final d = Directory('${(await getApplicationDocumentsDirectory()).path}/$alt');
     await d.create(recursive: true);
     return d.path;
   } catch (_) {
@@ -69,4 +69,13 @@ Future<void> onlineSilHepsi(String klasor) async {
       if (f is File) await f.delete();
     }
   } catch (_) {}
+}
+
+Future<bool> onlineVar(String yol) async {
+  try {
+    final f = File(yol);
+    return await f.exists() && await f.length() > 0;
+  } catch (_) {
+    return false;
+  }
 }

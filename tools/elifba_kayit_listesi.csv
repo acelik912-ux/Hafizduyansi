@@ -1,0 +1,150 @@
+﻿Dosya adı,Arapça,Ne okunacak,Tür
+harf_01.mp3,ا,Harfin adı: Elif,Harf
+harf_02.mp3,ب,Harfin adı: Be,Harf
+harf_03.mp3,ت,Harfin adı: Te,Harf
+harf_04.mp3,ث,Harfin adı: Se,Harf
+harf_05.mp3,ج,Harfin adı: Cim,Harf
+harf_06.mp3,ح,Harfin adı: Ha,Harf
+harf_07.mp3,خ,Harfin adı: Hı,Harf
+harf_08.mp3,د,Harfin adı: Dal,Harf
+harf_09.mp3,ذ,Harfin adı: Zel,Harf
+harf_10.mp3,ر,Harfin adı: Ra,Harf
+harf_11.mp3,ز,Harfin adı: Ze,Harf
+harf_12.mp3,س,Harfin adı: Sin,Harf
+harf_13.mp3,ش,Harfin adı: Şın,Harf
+harf_14.mp3,ص,Harfin adı: Sad,Harf
+harf_15.mp3,ض,Harfin adı: Dad,Harf
+harf_16.mp3,ط,Harfin adı: Tı,Harf
+harf_17.mp3,ظ,Harfin adı: Zı,Harf
+harf_18.mp3,ع,Harfin adı: Ayn,Harf
+harf_19.mp3,غ,Harfin adı: Ğayn,Harf
+harf_20.mp3,ف,Harfin adı: Fe,Harf
+harf_21.mp3,ق,Harfin adı: Kaf,Harf
+harf_22.mp3,ك,Harfin adı: Kef,Harf
+harf_23.mp3,ل,Harfin adı: Lam,Harf
+harf_24.mp3,م,Harfin adı: Mim,Harf
+harf_25.mp3,ن,Harfin adı: Nun,Harf
+harf_26.mp3,و,Harfin adı: Vav,Harf
+harf_27.mp3,ه,Harfin adı: He,Harf
+harf_28.mp3,ي,Harfin adı: Ye,Harf
+hece_01_us.mp3,أَ,"Elif harfi, üstün",Hece
+hece_01_es.mp3,إِ,"Elif harfi, esre",Hece
+hece_01_ot.mp3,أُ,"Elif harfi, ötre",Hece
+hece_02_us.mp3,بَ,"Be harfi, üstün",Hece
+hece_02_es.mp3,بِ,"Be harfi, esre",Hece
+hece_02_ot.mp3,بُ,"Be harfi, ötre",Hece
+hece_03_us.mp3,تَ,"Te harfi, üstün",Hece
+hece_03_es.mp3,تِ,"Te harfi, esre",Hece
+hece_03_ot.mp3,تُ,"Te harfi, ötre",Hece
+hece_04_us.mp3,ثَ,"Se harfi, üstün",Hece
+hece_04_es.mp3,ثِ,"Se harfi, esre",Hece
+hece_04_ot.mp3,ثُ,"Se harfi, ötre",Hece
+hece_05_us.mp3,جَ,"Cim harfi, üstün",Hece
+hece_05_es.mp3,جِ,"Cim harfi, esre",Hece
+hece_05_ot.mp3,جُ,"Cim harfi, ötre",Hece
+hece_06_us.mp3,حَ,"Ha harfi, üstün",Hece
+hece_06_es.mp3,حِ,"Ha harfi, esre",Hece
+hece_06_ot.mp3,حُ,"Ha harfi, ötre",Hece
+hece_07_us.mp3,خَ,"Hı harfi, üstün",Hece
+hece_07_es.mp3,خِ,"Hı harfi, esre",Hece
+hece_07_ot.mp3,خُ,"Hı harfi, ötre",Hece
+hece_08_us.mp3,دَ,"Dal harfi, üstün",Hece
+hece_08_es.mp3,دِ,"Dal harfi, esre",Hece
+hece_08_ot.mp3,دُ,"Dal harfi, ötre",Hece
+hece_09_us.mp3,ذَ,"Zel harfi, üstün",Hece
+hece_09_es.mp3,ذِ,"Zel harfi, esre",Hece
+hece_09_ot.mp3,ذُ,"Zel harfi, ötre",Hece
+hece_10_us.mp3,رَ,"Ra harfi, üstün",Hece
+hece_10_es.mp3,رِ,"Ra harfi, esre",Hece
+hece_10_ot.mp3,رُ,"Ra harfi, ötre",Hece
+hece_11_us.mp3,زَ,"Ze harfi, üstün",Hece
+hece_11_es.mp3,زِ,"Ze harfi, esre",Hece
+hece_11_ot.mp3,زُ,"Ze harfi, ötre",Hece
+hece_12_us.mp3,سَ,"Sin harfi, üstün",Hece
+hece_12_es.mp3,سِ,"Sin harfi, esre",Hece
+hece_12_ot.mp3,سُ,"Sin harfi, ötre",Hece
+hece_13_us.mp3,شَ,"Şın harfi, üstün",Hece
+hece_13_es.mp3,شِ,"Şın harfi, esre",Hece
+hece_13_ot.mp3,شُ,"Şın harfi, ötre",Hece
+hece_14_us.mp3,صَ,"Sad harfi, üstün",Hece
+hece_14_es.mp3,صِ,"Sad harfi, esre",Hece
+hece_14_ot.mp3,صُ,"Sad harfi, ötre",Hece
+hece_15_us.mp3,ضَ,"Dad harfi, üstün",Hece
+hece_15_es.mp3,ضِ,"Dad harfi, esre",Hece
+hece_15_ot.mp3,ضُ,"Dad harfi, ötre",Hece
+hece_16_us.mp3,طَ,"Tı harfi, üstün",Hece
+hece_16_es.mp3,طِ,"Tı harfi, esre",Hece
+hece_16_ot.mp3,طُ,"Tı harfi, ötre",Hece
+hece_17_us.mp3,ظَ,"Zı harfi, üstün",Hece
+hece_17_es.mp3,ظِ,"Zı harfi, esre",Hece
+hece_17_ot.mp3,ظُ,"Zı harfi, ötre",Hece
+hece_18_us.mp3,عَ,"Ayn harfi, üstün",Hece
+hece_18_es.mp3,عِ,"Ayn harfi, esre",Hece
+hece_18_ot.mp3,عُ,"Ayn harfi, ötre",Hece
+hece_19_us.mp3,غَ,"Ğayn harfi, üstün",Hece
+hece_19_es.mp3,غِ,"Ğayn harfi, esre",Hece
+hece_19_ot.mp3,غُ,"Ğayn harfi, ötre",Hece
+hece_20_us.mp3,فَ,"Fe harfi, üstün",Hece
+hece_20_es.mp3,فِ,"Fe harfi, esre",Hece
+hece_20_ot.mp3,فُ,"Fe harfi, ötre",Hece
+hece_21_us.mp3,قَ,"Kaf harfi, üstün",Hece
+hece_21_es.mp3,قِ,"Kaf harfi, esre",Hece
+hece_21_ot.mp3,قُ,"Kaf harfi, ötre",Hece
+hece_22_us.mp3,كَ,"Kef harfi, üstün",Hece
+hece_22_es.mp3,كِ,"Kef harfi, esre",Hece
+hece_22_ot.mp3,كُ,"Kef harfi, ötre",Hece
+hece_23_us.mp3,لَ,"Lam harfi, üstün",Hece
+hece_23_es.mp3,لِ,"Lam harfi, esre",Hece
+hece_23_ot.mp3,لُ,"Lam harfi, ötre",Hece
+hece_24_us.mp3,مَ,"Mim harfi, üstün",Hece
+hece_24_es.mp3,مِ,"Mim harfi, esre",Hece
+hece_24_ot.mp3,مُ,"Mim harfi, ötre",Hece
+hece_25_us.mp3,نَ,"Nun harfi, üstün",Hece
+hece_25_es.mp3,نِ,"Nun harfi, esre",Hece
+hece_25_ot.mp3,نُ,"Nun harfi, ötre",Hece
+hece_26_us.mp3,وَ,"Vav harfi, üstün",Hece
+hece_26_es.mp3,وِ,"Vav harfi, esre",Hece
+hece_26_ot.mp3,وُ,"Vav harfi, ötre",Hece
+hece_27_us.mp3,هَ,"He harfi, üstün",Hece
+hece_27_es.mp3,هِ,"He harfi, esre",Hece
+hece_27_ot.mp3,هُ,"He harfi, ötre",Hece
+hece_28_us.mp3,يَ,"Ye harfi, üstün",Hece
+hece_28_es.mp3,يِ,"Ye harfi, esre",Hece
+hece_28_ot.mp3,يُ,"Ye harfi, ötre",Hece
+hrk_sukun.mp3,بَبْ,"Sükûn: ""eb""",Hareke
+hrk_sedde.mp3,بَّ,"Şedde: ""ebbe""",Hareke
+hrk_tenvin_us.mp3,بً,"Tenvin: ""ben""",Hareke
+hrk_tenvin_es.mp3,بٍ,"Tenvin: ""bin""",Hareke
+hrk_tenvin_ot.mp3,بٌ,"Tenvin: ""bün""",Hareke
+hrk_med_a.mp3,بَا,"Med: ""bâ""",Hareke
+hrk_med_i.mp3,بِي,"Med: ""bî""",Hareke
+hrk_med_u.mp3,بُو,"Med: ""bû""",Hareke
+hrk_hemze.mp3,ء,Hemze,Hareke
+kel_i01.mp3,مَنْ,Okunuşu: men,İki harfli kelime
+kel_i02.mp3,عَنْ,Okunuşu: an,İki harfli kelime
+kel_i03.mp3,قَدْ,Okunuşu: kad,İki harfli kelime
+kel_i04.mp3,لَمْ,Okunuşu: lem,İki harfli kelime
+kel_i05.mp3,لَنْ,Okunuşu: len,İki harfli kelime
+kel_i06.mp3,بَلْ,Okunuşu: bel,İki harfli kelime
+kel_i07.mp3,هَلْ,Okunuşu: hel,İki harfli kelime
+kel_i08.mp3,كَمْ,Okunuşu: kem,İki harfli kelime
+kel_i09.mp3,قُلْ,Okunuşu: kul,İki harfli kelime
+kel_i10.mp3,فِي,Okunuşu: fî,İki harfli kelime
+kel_i11.mp3,مَا,Okunuşu: mâ,İki harfli kelime
+kel_i12.mp3,لَا,Okunuşu: lâ,İki harfli kelime
+kel_i13.mp3,هُوَ,Okunuşu: hüve,İki harfli kelime
+kel_i14.mp3,لَهُ,Okunuşu: lehû,İki harfli kelime
+kel_i15.mp3,بِهِ,Okunuşu: bihî,İki harfli kelime
+kel_u01.mp3,كَتَبَ,Okunuşu: ketebe,Üç harfli kelime
+kel_u02.mp3,خَلَقَ,Okunuşu: haleka,Üç harfli kelime
+kel_u03.mp3,عَلِمَ,Okunuşu: alime,Üç harfli kelime
+kel_u04.mp3,جَعَلَ,Okunuşu: ce'ale,Üç harfli kelime
+kel_u05.mp3,نَزَلَ,Okunuşu: nezele,Üç harfli kelime
+kel_u06.mp3,سَمِعَ,Okunuşu: semi'a,Üç harfli kelime
+kel_u07.mp3,أَمَرَ,Okunuşu: emera,Üç harfli kelime
+kel_u08.mp3,وَجَدَ,Okunuşu: vecede,Üç harfli kelime
+kel_u09.mp3,ذَهَبَ,Okunuşu: zeheba,Üç harfli kelime
+kel_u10.mp3,فَتَحَ,Okunuşu: fetaha,Üç harfli kelime
+kel_u11.mp3,شَكَرَ,Okunuşu: şekera,Üç harfli kelime
+kel_u12.mp3,قَالَ,Okunuşu: kâle,Üç harfli kelime
+kel_u13.mp3,رَبِّ,Okunuşu: rabbi,Üç harfli kelime
