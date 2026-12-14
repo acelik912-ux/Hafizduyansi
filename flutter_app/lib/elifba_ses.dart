@@ -20,7 +20,7 @@ class ElifSes extends ChangeNotifier {
   Future<void> cal(BuildContext context, String id) async {
     try {
       if (!_hazir) {
-        _klasor = kIsWeb ? null : await onlineKlasor('elifba_ses');
+        _klasor = kIsWeb ? null : await onlineKlasor('elifba_ses2');
         _hazir = true;
         _p = AudioPlayer();
         _p!.onPlayerComplete.listen((_) {
