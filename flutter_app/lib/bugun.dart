@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'bahce3d.dart';
+import 'online_ses.dart';
 import 'ortak.dart';
 import 'veri.dart';
 import 'ozel_gorsel_ekran.dart';
@@ -110,7 +111,7 @@ class _BugunState extends State<Bugun> {
           const SizedBox(height: 14),
           _hizli(),
           const SizedBox(height: 28),
-          Center(child: Text(sessizSurum ? 'Meal: Diyanet İşleri' : 'Meal: Diyanet İşleri · Kıraat: Nâsır el-Katâmî', style: ts(R.faint, 12, FontWeight.w500))),
+          Center(child: Text(sessizSurum ? (onlineSes.acik ? 'Meal: Diyanet İşleri · Kıraat: ${onlineSes.okuyucuAd}' : 'Meal: Diyanet İşleri') : 'Meal: Diyanet İşleri · Kıraat: Nâsır el-Katâmî', style: ts(R.faint, 12, FontWeight.w500))),
         ],
       ],
     );

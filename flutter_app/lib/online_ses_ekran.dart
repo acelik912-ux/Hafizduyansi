@@ -62,6 +62,12 @@ class _OnlineSesKartiState extends State<OnlineSesKarti> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Ayet sesi uygulamayla birlikte gelmez; internetten çalınır. Her ayet yaklaşık 100 KB\'dır.', style: ts(R.sub, 12.5, FontWeight.w400)),
         const SizedBox(height: 10),
+        Text('Okuyucu', style: ts(R.text, 14.5, FontWeight.w600)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final k in o.okuyucular) Cip(k.ad, icon: Icons.record_voice_over_rounded, on: o.okuyucuId == k.id, onTap: () => o.okuyucuSec(k.id)),
+        ]),
+        const SizedBox(height: 12),
         if (indirilebilir)
           SizedBox(
             width: double.infinity,

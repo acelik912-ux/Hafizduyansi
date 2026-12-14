@@ -2,6 +2,7 @@
 // (acelik912-ux/Hafizduyansi-ses) ya akıtılır ("Sadece dinle") ya da istenirse telefona indirilir ("İndirip çal").
 // İndirme yalnız kullanıcı isteyince/seçince olur; indirilenler Ayarlar'dan silinir. Anahtar: ONLINE_SES (varsayılan açık).
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,12 +11,24 @@ import 'online_dosya.dart';
 import 'veri.dart';
 
 const bool onlineSesAcik = bool.fromEnvironment('ONLINE_SES', defaultValue: true);
-const String _taban = 'https://raw.githubusercontent.com/acelik912-ux/Hafizduyansi-ses/main/ses/katami';
+const String _kok = 'https://raw.githubusercontent.com/acelik912-ux/Hafizduyansi-ses/main';
+
+/// Bir okuyucu: kimlik, görünen ad, depodaki klasör (ses/<klasör>/<SSS>/<SSSAAA>.mp3).
+class Okuyucu {
+  final String id, ad, klasor;
+  const Okuyucu(this.id, this.ad, this.klasor);
+}
+
+const _varsayilanOkuyucular = [Okuyucu('katami', 'Nâsır el-Katâmî', 'ses/katami')];
 
 class OnlineSes extends ChangeNotifier {
   static const _pref = 'hd_onlines_v1';
+  static const _prefOk = 'hd_onlineok_v1'; // seçili okuyucu
+  static const _prefListe = 'hd_onlineokl_v1'; // son indirilen okuyucu listesi
   String mod = 'dinle'; // 'dinle' = yalnız akıt, 'indir' = çalınan ayeti telefona da indir
   String? _klasor;
+  List<Okuyucu> okuyucular = _varsayilanOkuyucular;
+  String okuyucuId = 'katami';
   Set<String> _inen = {};
   int boyut = 0;
   // toplu indirme durumu
@@ -28,9 +41,14 @@ class OnlineSes extends ChangeNotifier {
   bool get indirilebilir => !kIsWeb && _klasor != null;
   int get inenSayi => _inen.length;
   static String kod(int s, int n) => '${s.toString().padLeft(3, '0')}${n.toString().padLeft(3, '0')}';
+  Okuyucu get okuyucu => okuyucular.firstWhere((o) => o.id == okuyucuId, orElse: () => okuyucular.first);
+  String get okuyucuAd => okuyucu.ad;
+  // eski kurulumlarla uyum: Katâmî eski klasörde kalır
+  String get _altKlasor => okuyucu.id == 'katami' ? 'online_ses' : 'online_ses_${okuyucu.id.replaceAll(RegExp(r'[^a-z0-9_]'), '')}';
+
   String url(int s, int n) {
     final k = kod(s, n);
-    return '$_taban/${k.substring(0, 3)}/$k.mp3';
+    return '$_kok/${okuyucu.klasor}/${k.substring(0, 3)}/$k.mp3';
   }
 
   bool inmisMi(int s, int n) => _inen.contains(kod(s, n));
@@ -41,8 +59,46 @@ class OnlineSes extends ChangeNotifier {
     try {
       final sp = await SharedPreferences.getInstance();
       mod = sp.getString(_pref) == 'indir' ? 'indir' : 'dinle';
+      okuyucuId = sp.getString(_prefOk) ?? 'katami';
+      _listeOku(sp.getString(_prefListe));
     } catch (_) {}
-    _klasor = await onlineKlasor();
+    _klasor = await onlineKlasor(_altKlasor);
+    await _tara();
+    _listeyiYenile(); // arka planda: yeni okuyucular varsa gelir
+  }
+
+  void _listeOku(String? j) {
+    if (j == null) return;
+    try {
+      final l = [
+        for (final e in jsonDecode(j) as List)
+          Okuyucu('${(e as Map)['id']}', '${e['ad']}', '${e['klasor']}'),
+      ];
+      if (l.isNotEmpty) okuyucular = l;
+    } catch (_) {}
+  }
+
+  Future<void> _listeyiYenile() async {
+    final j = await onlineMetin('$_kok/okuyucular.json');
+    if (j == null) return;
+    _listeOku(j);
+    try {
+      (await SharedPreferences.getInstance()).setString(_prefListe, j);
+    } catch (_) {}
+    notifyListeners();
+  }
+
+  /// Okuyucuyu değiştirir (her okuyucunun indirilenleri ayrı klasörde durur).
+  Future<void> okuyucuSec(String id) async {
+    if (id == okuyucuId || indiriyor) return;
+    okuyucuId = id;
+    try {
+      (await SharedPreferences.getInstance()).setString(_prefOk, id);
+    } catch (_) {}
+    _inen = {};
+    boyut = 0;
+    _klasor = await onlineKlasor(_altKlasor);
+    notifyListeners();
     await _tara();
   }
 

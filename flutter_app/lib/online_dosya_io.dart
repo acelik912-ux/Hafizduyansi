@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
@@ -77,5 +78,22 @@ Future<bool> onlineVar(String yol) async {
     return await f.exists() && await f.length() > 0;
   } catch (_) {
     return false;
+  }
+}
+
+/// Küçük bir metin dosyasını (liste) indirir; olmazsa null.
+Future<String?> onlineMetin(String url) async {
+  final c = HttpClient()..connectionTimeout = const Duration(seconds: 8);
+  try {
+    final r = await (await c.getUrl(Uri.parse(url))).close().timeout(const Duration(seconds: 12));
+    if (r.statusCode != 200) {
+      await r.drain<void>();
+      return null;
+    }
+    return await r.transform(const Utf8Decoder()).join().timeout(const Duration(seconds: 12));
+  } catch (_) {
+    return null;
+  } finally {
+    c.close(force: true);
   }
 }
