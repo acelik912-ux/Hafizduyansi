@@ -14,12 +14,12 @@ const bool onlineSesAcik = bool.fromEnvironment('ONLINE_SES', defaultValue: true
 const String _kok = 'https://raw.githubusercontent.com/acelik912-ux/Hafizduyansi-ses/main';
 
 /// Bir okuyucu: kimlik, görünen ad, depodaki klasör (ses/<klasör>/<SSS>/<SSSAAA>.mp3).
-class Okuyucu {
+class SesOkuyucu {
   final String id, ad, klasor;
-  const Okuyucu(this.id, this.ad, this.klasor);
+  const SesOkuyucu(this.id, this.ad, this.klasor);
 }
 
-const _varsayilanOkuyucular = [Okuyucu('katami', 'Nâsır el-Katâmî', 'ses/katami')];
+const _varsayilanOkuyucular = [SesOkuyucu('katami', 'Nâsır el-Katâmî', 'ses/katami')];
 
 class OnlineSes extends ChangeNotifier {
   static const _pref = 'hd_onlines_v1';
@@ -27,7 +27,7 @@ class OnlineSes extends ChangeNotifier {
   static const _prefListe = 'hd_onlineokl_v1'; // son indirilen okuyucu listesi
   String mod = 'dinle'; // 'dinle' = yalnız akıt, 'indir' = çalınan ayeti telefona da indir
   String? _klasor;
-  List<Okuyucu> okuyucular = _varsayilanOkuyucular;
+  List<SesOkuyucu> okuyucular = _varsayilanOkuyucular;
   String okuyucuId = 'katami';
   Set<String> _inen = {};
   int boyut = 0;
@@ -41,7 +41,7 @@ class OnlineSes extends ChangeNotifier {
   bool get indirilebilir => !kIsWeb && _klasor != null;
   int get inenSayi => _inen.length;
   static String kod(int s, int n) => '${s.toString().padLeft(3, '0')}${n.toString().padLeft(3, '0')}';
-  Okuyucu get okuyucu => okuyucular.firstWhere((o) => o.id == okuyucuId, orElse: () => okuyucular.first);
+  SesOkuyucu get okuyucu => okuyucular.firstWhere((o) => o.id == okuyucuId, orElse: () => okuyucular.first);
   String get okuyucuAd => okuyucu.ad;
   // eski kurulumlarla uyum: Katâmî eski klasörde kalır
   String get _altKlasor => okuyucu.id == 'katami' ? 'online_ses' : 'online_ses_${okuyucu.id.replaceAll(RegExp(r'[^a-z0-9_]'), '')}';
@@ -72,7 +72,7 @@ class OnlineSes extends ChangeNotifier {
     try {
       final l = [
         for (final e in jsonDecode(j) as List)
-          Okuyucu('${(e as Map)['id']}', '${e['ad']}', '${e['klasor']}'),
+          SesOkuyucu('${(e as Map)['id']}', '${e['ad']}', '${e['klasor']}'),
       ];
       if (l.isNotEmpty) okuyucular = l;
     } catch (_) {}
