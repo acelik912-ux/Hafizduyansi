@@ -106,6 +106,8 @@ class _AyarlarState extends State<Ayarlar> {
             const Divider(height: 1, color: R.outline, indent: 56),
             _anahtar(Icons.bookmark_rounded, 'Ezberlerim', 'Ezberlediğin cüz, sûre, sayfa ve ayetler', t.acik('ezber'), (v) => _bolumAc('ezber', v)),
             const Divider(height: 1, color: R.outline, indent: 56),
+            _anahtar(Icons.translate_rounded, 'Elif-Ba', 'Harfler, harekeler ve temel tecvit', t.acik('elifba'), (v) => _bolumAc('elifba', v)),
+            const Divider(height: 1, color: R.outline, indent: 56),
             _anahtar(Icons.access_time_filled_rounded, 'Namaz vakitleri', 'Konumuna göre vakitler (internetsiz)', t.acik('namaz'), (v) => _bolumAc('namaz', v)),
             const Divider(height: 1, color: R.outline, indent: 56),
             _anahtar(Icons.menu_book_rounded, 'Merasim', 'Dualar, Mevlid-i Şerif, ilahi sözleri', t.acik('merasim'), (v) => _bolumAc('merasim', v)),

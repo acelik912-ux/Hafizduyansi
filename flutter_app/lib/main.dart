@@ -21,6 +21,7 @@ import 'merasim.dart';
 import 'ezan.dart';
 import 'vakit_widget.dart';
 import 'ezber.dart';
+import 'elifba.dart';
 import 'namaz.dart';
 import 'yardim.dart';
 
@@ -77,7 +78,7 @@ class _KokState extends State<Kok> {
   Depo? depo;
   String? hata;
   String profilAdi = '';
-  String _sekme = 'bugun'; // açık sekmenin kimliği ('bugun' | 'cuzler' | 'ezber' | 'namaz' | 'merasim' | 'ayarlar')
+  String _sekme = 'bugun'; // açık sekmenin kimliği ('bugun' | 'cuzler' | 'ezber' | 'elifba' | 'namaz' | 'merasim' | 'ayarlar')
   int _rev = 0; // okuyucudan dönünce "kaldığın yer" yenilensin
 
   @override
@@ -130,7 +131,7 @@ class _KokState extends State<Kok> {
 
   /// Ayarlar dışındaki bölümler Ayarlar'dan kapatılabilir; Ayarlar her zaman açıktır (aksi hâlde geri açılamazdı).
   List<String> _acikBolumler() => [
-        for (final b in const ['bugun', 'cuzler', 'ezber', 'namaz', 'merasim'])
+        for (final b in const ['bugun', 'cuzler', 'ezber', 'elifba', 'namaz', 'merasim'])
           if (tercih.acik(b)) b,
         'ayarlar',
       ];
@@ -194,6 +195,8 @@ class _KokState extends State<Kok> {
           return CapaKatman(anahtar: 'sekme_cuzler', child: Cuzler(depo: d, onOpen: _cuzAc));
         case 'ezber':
           return CapaKatman(anahtar: 'sekme_ezber', child: Ezberlerim(depo: d, onOpen: _cuzAc));
+        case 'elifba':
+          return CapaKatman(anahtar: 'sekme_elifba', child: const ElifBa());
         case 'namaz':
           return CapaKatman(anahtar: 'sekme_namaz', child: const Namaz());
         case 'merasim':
@@ -211,6 +214,8 @@ class _KokState extends State<Kok> {
           return const NavigationDestination(icon: Icon(Icons.auto_stories_outlined), selectedIcon: Icon(Icons.auto_stories_rounded), label: 'Cüzler');
         case 'ezber':
           return const NavigationDestination(icon: Icon(Icons.bookmark_border_rounded), selectedIcon: Icon(Icons.bookmark_rounded), label: 'Ezberlerim');
+        case 'elifba':
+          return const NavigationDestination(icon: Icon(Icons.translate_outlined), selectedIcon: Icon(Icons.translate_rounded), label: 'Elif-Ba');
         case 'namaz':
           return const NavigationDestination(icon: Icon(Icons.access_time_rounded), selectedIcon: Icon(Icons.access_time_filled_rounded), label: 'Namaz');
         case 'merasim':
