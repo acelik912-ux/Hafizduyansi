@@ -16,6 +16,7 @@ import 'paket.dart';
 import 'veri.dart';
 import 'ozel_gorsel.dart';
 import 'kendi_ses.dart';
+import 'online_ses.dart';
 import 'merasim.dart';
 import 'ezan.dart';
 import 'vakit_widget.dart';
@@ -103,6 +104,7 @@ class _KokState extends State<Kok> {
       await tercih.yukle();
       await ozelGorsel.yukle();
       await kendiSes.yukle();
+      await onlineSes.yukle();
       await ezber.yukle();
       await namaz.yukle();
       await ezan.yukle();

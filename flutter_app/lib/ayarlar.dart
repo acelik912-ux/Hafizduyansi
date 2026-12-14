@@ -10,6 +10,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'yardim.dart';
 import 'veri.dart';
 import 'ozel_gorsel_ekran.dart';
+import 'online_ses.dart' show onlineSesAcik;
+import 'online_ses_ekran.dart';
 
 class Ayarlar extends StatefulWidget {
   final String profilAdi;
@@ -149,6 +151,7 @@ class _AyarlarState extends State<Ayarlar> {
             ),
           ]),
         ),
+        if (sessizSurum && onlineSesAcik) ...[const Baslik('Ayet sesi (internet)'), OnlineSesKarti(depo: widget.depo)],
         if (!sessizSurum) const Baslik('Ses'),
         if (!sessizSurum)
         Kart(

@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:audioplayers/audioplayers.dart';
+import 'online_ses.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
@@ -126,12 +127,12 @@ class _AyetPaneliState extends State<AyetPaneli> {
 
   Future<void> _start({bool kendi = false}) async {
     _stop(arkaKapat: false);
-    final own = kendi || sessizSurum;
+    final own = kendi || (sessizSurum && !onlineSes.acik);
     final jeton = Object();
     _jeton = jeton;
     await OkumaArka.ac();
     // yalnız meal: Kur'an sesi kapalıyken ayet sesi çalınmaz, meal okunur
-    if (!own && !tercih.ayetSes) {
+    if (!own && !sessizSurum && !tercih.ayetSes) {
       if (!tercih.mealSes) {
         bilgi(context, 'Kur\'an sesi ve meal sesi kapalı. Ayarlar → Sesli okuma bölümünden aç.');
         OkumaArka.kapat();
@@ -153,6 +154,11 @@ class _AyetPaneliState extends State<AyetPaneli> {
         return;
       }
       src = DeviceFileSource(y);
+    } else if (sessizSurum) {
+      // internetten: telefonda varsa o, yoksa "indir" modunda indirilir, "dinle" modunda akıtılır
+      final y = await onlineSes.hazirla(a.sura, a.no);
+      if (_jeton != jeton || !mounted) return;
+      src = y != null ? DeviceFileSource(y) : UrlSource(onlineSes.url(a.sura, a.no));
     } else {
       final f = widget.depo.sesOf(a.sura, a.no);
       if (f == null) {
@@ -187,7 +193,10 @@ class _AyetPaneliState extends State<AyetPaneli> {
       await p.play(src);
       if (mounted) setState(() => playing = true);
     } catch (_) {
-      if (mounted) setState(() => playing = false);
+      if (mounted) {
+        setState(() => playing = false);
+        if (sessizSurum && !own) bilgi(context, 'Ses çalınamadı. İnternet bağlantını kontrol et ya da Ayarlar → Ayet sesi bölümünden sesi indir.');
+      }
     }
   }
 
@@ -371,7 +380,7 @@ class _AyetPaneliState extends State<AyetPaneli> {
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             CamIkon(Icons.skip_previous_rounded, idx > 0 ? widget.onPrev : null, size: 46, ipucu: 'Önceki ayet'),
             const SizedBox(width: 22),
-            if (!sessizSurum || kendiSes.varMi(a.sura, a.no)) ...[
+            if (sesGoster(a, kendiSes.varMi)) ...[
               Bas(
                 onTap: playing ? _stop : () => _start(),
                 child: Container(
@@ -386,7 +395,7 @@ class _AyetPaneliState extends State<AyetPaneli> {
           ]),
           const SizedBox(height: 12),
           Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
-              if (!sessizSurum || kendiSes.varMi(a.sura, a.no)) ...[
+              if (sesGoster(a, kendiSes.varMi)) ...[
                 Cip('Tekrar ${tekrarAd(tercih.repeat)}', icon: Icons.repeat_rounded, on: tercih.repeat != 1, cam: true,
                     onTap: () => _dongu(_tekrarlar, tercih.repeat, (v) => tercih.degistir((t) => t.repeat = v))),
                 Cip(hizAd(tercih.rate), icon: Icons.speed_rounded, on: tercih.rate != 1, cam: true, onTap: () => _dongu(_hizlar, tercih.rate, (v) {
