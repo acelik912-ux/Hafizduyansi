@@ -1,21 +1,10 @@
-Wed Dec 16 14:33:53 UTC 2026
-/dev/root        72G   61G   12G  84% /
-Mem:            7931        5608         591          27        2073        2323
+Wed Dec 16 14:34:56 UTC 2026
+/dev/root        72G   62G   11G  86% /
+Mem:            7931        5429         295          28        2553        2502
 --- du
-1	/home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/build
-4363	/home/runner/.gradle
+1341	/home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/build
+4499	/home/runner/.gradle
 --- build.txt son
-[=================                      ] 43% Unzipping... android-ndk-r28c/tool
-[=================                      ] 44% Unzipping... android-ndk-r28c/tool
-[=================                      ] 45% Unzipping... android-ndk-r28c/tool
-[==================                     ] 45% Unzipping... android-ndk-r28c/tool
-[==================                     ] 46% Unzipping... android-ndk-r28c/tool
-[==================                     ] 47% Unzipping... android-ndk-r28c/tool
-[===================                    ] 48% Unzipping... android-ndk-r28c/tool
-[===================                    ] 49% Unzipping... android-ndk-r28c/tool
-[===================                    ] 50% Unzipping... android-ndk-r28c/tool
-[====================                   ] 50% Unzipping... android-ndk-r28c/tool
-[====================                   ] 51% Unzipping... android-ndk-r28c/tool
 [====================                   ] 52% Unzipping... android-ndk-r28c/tool
 [=====================                  ] 53% Unzipping... android-ndk-r28c/tool
 [=====================                  ] 54% Unzipping... android-ndk-r28c/tool
@@ -45,3 +34,14 @@ If no such version exists, report the issue to the plugin. If necessary, here is
 an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
 
 If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 16712 bytes (99.0% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 844 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+
+┌─ Shader Warning ─────────────────────────────────────────────────────────────────────────────────┐
+│ [WARNING] "/home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/shaders/zemin.frag": Fragment │
+│ shader uses texture samplers alongside multiple 'return' statements in `main()`. This has the    │
+│ potential to cause compilation errors during shader compilation on Windows.                      │
+│ To avoid crashes on Windows, consider removing multiple 'return;' statements in `main()`.See     │
+│ https://github.com/flutter/flutter/issues/190809 for details.                                    │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+Caught exception: Already watching path: /home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/android
