@@ -1,12 +1,10 @@
-Wed Dec 16 14:40:29 UTC 2026
-/dev/root        72G   65G  7.0G  91% /
-Mem:            7931        7329         218          23         720         602
+Wed Dec 16 14:41:38 UTC 2026
+/dev/root        72G   67G  4.9G  94% /
+Mem:            7931        3501        2138          20        2744        4430
 --- du
-3641	/home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/build
+5791	/home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/build
 5289	/home/runner/.gradle
 --- build.txt son
-[=====================                  ] 54% Unzipping... android-ndk-r28c/preb
-[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
 [=====================                  ] 54% Unzipping... android-ndk-r28c/sour
 [=====================                  ] 54% Unzipping... android-ndk-r28c/simp
 [=====================                  ] 55% Unzipping... android-ndk-r28c/simp
@@ -45,3 +43,5 @@ Preparing "Install CMake 3.22.1 v.3.22.1".
 Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 "Install CMake 3.22.1 v.3.22.1" complete.
 "Install CMake 3.22.1 v.3.22.1" finished.
+Running Gradle task 'bundleRelease'...                            810.0s
+✓ Built build/app/outputs/bundle/release/app-release.aab (1127.0MB)
