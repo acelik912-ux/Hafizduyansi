@@ -1,9 +1,9 @@
-Wed Dec 16 14:38:10 UTC 2026
-/dev/root        72G   64G  8.6G  89% /
-Mem:            7931        6276         154          23        1837        1655
+Wed Dec 16 14:39:14 UTC 2026
+/dev/root        72G   64G  8.3G  89% /
+Mem:            7931        6204         776          23        1288        1727
 --- du
-2091	/home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/build
-5288	/home/runner/.gradle
+2403	/home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/build
+5289	/home/runner/.gradle
 --- build.txt son
 [=====================                  ] 54% Unzipping... android-ndk-r28c/preb
 [=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
