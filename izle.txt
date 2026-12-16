@@ -1,12 +1,10 @@
-Wed Dec 16 14:34:56 UTC 2026
-/dev/root        72G   62G   11G  86% /
-Mem:            7931        5429         295          28        2553        2502
+Wed Dec 16 14:36:02 UTC 2026
+/dev/root        72G   62G   11G  87% /
+Mem:            7931        6254         276          29        1742        1676
 --- du
-1341	/home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/build
-4499	/home/runner/.gradle
+1355	/home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/build
+4645	/home/runner/.gradle
 --- build.txt son
-[====================                   ] 52% Unzipping... android-ndk-r28c/tool
-[=====================                  ] 53% Unzipping... android-ndk-r28c/tool
 [=====================                  ] 54% Unzipping... android-ndk-r28c/tool
 [=====================                  ] 54% Unzipping... android-ndk-r28c/buil
 [=====================                  ] 54% Unzipping... android-ndk-r28c/sour
@@ -45,3 +43,5 @@ Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 844 
 │ https://github.com/flutter/flutter/issues/190809 for details.                                    │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 Caught exception: Already watching path: /home/runner/work/Hafizduyansi/Hafizduyansi/flutter_app/android
+Note: /home/runner/.pub-cache/hosted/pub.dev/geolocator_android-5.3.1/android/src/main/java/com/baseflow/geolocator/location/LocationMapper.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
