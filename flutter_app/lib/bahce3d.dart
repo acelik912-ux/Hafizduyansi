@@ -521,8 +521,7 @@ class _Bahce3BState extends State<Bahce3B> with SingleTickerProviderStateMixin {
             bayt: cp.bayt,
             olcek: cp.olcek,
             onTap: () => _capaDuzenle(i),
-            onOlcek: (v) => setState(() => cp.olcek = v),
-            onOlcekBitti: () => CapaDeposu.kaydet(widget.kimlik, capalar),
+            // boyut: çapaya dokununca açılan pencerenin üstündeki "Boyut" kaydırıcısı (yerleştirdikten sonra tutaç görünmez)
           ))));
     }
     return out;

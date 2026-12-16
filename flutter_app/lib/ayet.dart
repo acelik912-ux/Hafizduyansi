@@ -528,9 +528,31 @@ class _MushafKitapState extends State<MushafKitap> {
 
   @override
   Widget build(BuildContext context) {
+    // Sayfa çevirme yalnızca UZUN kaydırmayla (ekran genişliğinin ~%40'ı): çapa koyarken ya da kısa kaydırırken
+    // yanlışlıkla yan sayfaya geçilmez. Büyütülmüşken (zoom>1) kaydırma sayfayı çevirmez, sayfayı gezdirir.
+    final gen = MediaQuery.of(context).size.width;
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onHorizontalDragStart: (_) => _kdx = 0,
+      onHorizontalDragUpdate: (g) => _kdx += g.delta.dx,
+      onHorizontalDragEnd: (_) {
+        if (zoom > 1.05 || _kdx.abs() < gen * 0.4) return;
+        // sayfalar sağdan sola dizili (reverse): sağa uzun kaydırma = sonraki sayfa
+        final d = _kdx > 0 ? 1 : -1;
+        final h = (pc.page?.round() ?? ilk) + d;
+        if (h >= 0 && h < tum.length) _git(d);
+      },
+      child: _kitap(),
+    );
+  }
+
+  double _kdx = 0;
+
+  Widget _kitap() {
     return PageView.builder(
       controller: pc,
       reverse: true,
+      physics: const NeverScrollableScrollPhysics(),
       itemCount: tum.length,
       itemBuilder: (c, i) {
         final (cn, p) = tum[i];

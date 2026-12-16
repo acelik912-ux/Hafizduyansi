@@ -404,7 +404,8 @@ class _CapaKatmanState extends State<CapaKatman> {
                     tasinabilir: !liste[i].sabit,
                     olcek: liste[i].olcek,
                     onTap: () => _duzenle(i),
-                    onOlcek: (v) => setState(() => liste[i].olcek = v),
+                    // boyut tutacı yalnızca çapa henüz sabitlenmemişken (yerleştirme sırasında) görünür; sabitlenince gizlenir
+                    onOlcek: liste[i].sabit ? null : (v) => setState(() => liste[i].olcek = v),
                     onOlcekBitti: _kaydet,
                   ),
                 ),
